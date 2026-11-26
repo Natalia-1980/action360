@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как перейти на ФСБУ 9/2025 и 10/2026</title>
+<script src="https://artservice.glavbukh.ru/lib/iframeResizer.contentWindow.min.js"></script>
+<style>
+  :root {
+    --brand-red: #E21F27;
+    --brand-dark: #B01217;
+    --brand-soft: #FDF2F2;
+    --green: #80BA28;
+    --green-soft: #F2F9E8;
+    
+    --bg-gray: #F3F4F6;
+    --white: #FFFFFF;
+    --border-gray: #D1D5DB;
+    --btn-pink: #EFA3A7;
+    --btn-pink-hover: #E88E93;
+    --text-main: #111827;
+    --text-muted: #6B7280;
+    
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Proxima Nova", Arial, Helvetica, sans-serif;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 16px 56px;
+    background: var(--bg-gray);
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 16px; color: var(--text-main); }
+  .progress {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    color: var(--brand-red); background: var(--white); border: 1px solid var(--border-gray);
+    border-radius: 999px; padding: 5px 14px; margin-bottom: 20px;
+  }
+  .card {
+    background: var(--white); border: 1px solid var(--border-gray); border-radius: var(--radius);
+    padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  }
+  .hidden { display: none !important; }
+  h3 { font-size: 18px; margin: 0 0 12px; color: var(--text-main); }
+  h4 { font-size: 15px; margin: 18px 0 8px; color: var(--text-main); }
+  p { margin: 0 0 14px; font-size: 14px; color: var(--text-muted); }
+
+  button {
+    border-radius: 4px; padding: 10px 20px; margin: 6px 8px 6px 0;
+    cursor: pointer; font-size: 14px; font-weight: 600; transition: all .15s ease;
+    border: 1px solid transparent;
+  }
+  
+  button:not(.next-btn):not(.back-btn):not(.reset-btn):not(.action-btn):not(.download-btn) {
+    background: var(--white); color: var(--text-main); border: 1px solid var(--border-gray);
+  }
+  button:not(.next-btn):not(.back-btn):not(.reset-btn):not(.action-btn):not(.download-btn):hover {
+    background: #F9FAFB;
+  }
+  button.selected {
+    background: var(--white) !important;
+    color: var(--brand-red) !important;
+    border-color: var(--brand-red) !important;
+    box-shadow: 0 0 0 1px var(--brand-red);
+  }
+
+  /* Обычные кнопки Далее/Сформировать */
+  button.next-btn, button.action-btn {
+    background: var(--btn-pink); color: var(--white); border: none;
+    padding: 12px 32px; font-size: 15px; border-radius: 4px; margin-top: 16px;
+    display: block; 
+  }
+  button.next-btn:hover, button.action-btn:hover {
+    background: var(--btn-pink-hover);
+  }
+  
+  /* Активные кнопки (ярко-красные) */
+  button.next-btn.active-btn, button.action-btn.active-btn {
+    background: var(--brand-red);
+  }
+  button.next-btn.active-btn:hover, button.action-btn.active-btn:hover {
+    background: var(--brand-dark);
+  }
+
+  button.download-btn {
+    background: var(--brand-red); color: var(--white); border: none;
+    padding: 12px 24px; font-size: 14px; border-radius: 4px; margin-top: 10px;
+    display: inline-block;
+  }
+  button.download-btn:hover {
+    background: var(--brand-dark);
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .nav-row .back-btn {
+    background: var(--white); color: var(--text-main); border: 1px solid var(--border-gray);
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 4px; font-size: 14px; font-weight: 600;
+  }
+  .nav-row .back-btn:hover { background: #F9FAFB; }
+  
+  .reset-btn {
+    background: var(--white); color: var(--text-main); border: 1px solid var(--border-gray);
+    display: none; padding: 10px 20px; border-radius: 4px; font-size: 14px; font-weight: 600;
+  }
+  .reset-btn:hover { background: #F9FAFB; color: var(--brand-red); border-color: var(--brand-red); }
+  .reset-btn.show { display: inline-flex; align-items: center; gap: 6px; }
+
+  .check-list {
+    display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;
+  }
+  .check-card {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; background: var(--white);
+    border: 1px solid var(--border-gray); border-radius: 6px;
+    cursor: pointer; transition: border-color .15s ease;
+    font-size: 14px; color: var(--text-main); font-weight: 400;
+  }
+  .check-card:hover { border-color: #9CA3AF; }
+  
+  .custom-checkbox {
+    width: 20px; height: 20px; border: 1px solid #9CA3AF;
+    border-radius: 4px; background: var(--white); flex: none;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .custom-checkbox::after {
+    content: ''; display: none; width: 10px; height: 6px;
+    border-left: 2px solid var(--white); border-bottom: 2px solid var(--white);
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+  
+  .check-card input[type="checkbox"] { display: none; }
+  .check-card input[type="checkbox"]:checked + .custom-checkbox {
+    background: var(--brand-red); border-color: var(--brand-red);
+  }
+  .check-card input[type="checkbox"]:checked + .custom-checkbox::after { display: block; }
+  .check-card input[type="checkbox"]:checked ~ .check-label {
+    color: var(--brand-red); font-weight: 500;
+  }
+
+  .hint {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%; background: #e8e8e8; color: #555;
+    font-size: 12px; font-weight: 700; line-height: 1; cursor: help; flex: none;
+    margin-left: 4px; vertical-align: middle; transition: background .15s ease, color .15s ease;
+  }
+  .hint:hover, .hint:focus { background: var(--brand-red); color: #fff; outline: none; }
+  .hint .hint-text {
+    position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
+    width: 340px; max-width: 80vw; background: var(--white); color: var(--text-main);
+    border: 1px solid var(--border-gray); font-size: 12.5px; font-weight: 400; line-height: 1.5;
+    padding: 12px 14px; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease, visibility .15s ease;
+    z-index: 50; text-align: left;
+  }
+  .hint .hint-text::after {
+    content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    border: 6px solid transparent; border-top-color: var(--white); filter: drop-shadow(0 1px 0 var(--border-gray));
+  }
+  .hint:hover .hint-text, .hint:focus .hint-text { opacity: 1; visibility: visible; }
+  .hint .hint-text ul { margin: 6px 0 0; padding-left: 18px; }
+  .hint .hint-text li { margin-bottom: 4px; font-weight: 400; }
+  .hint .hint-text li:last-child { margin-bottom: 0; }
+
+  .result-box {
+    background: var(--green-soft); border-left: 4px solid var(--green); color: #3d5c12;
+    font-size: 14px; border-radius: 4px; padding: 14px 16px; margin: 14px 0; line-height: 1.45;
+  }
+  .result-box.alt, .result-box.retro {
+    background: var(--brand-soft); border-left-color: var(--brand-red); color: #7a1217;
+  }
+  .result-box h5 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: inherit; }
+  .result-box p { margin: 0 0 8px; color: inherit; font-size: 13.5px; }
+  .result-box p:last-child { margin-bottom: 0; }
+
+  .output-block {
+    background: var(--white); border: 1px solid var(--border-gray); border-radius: var(--radius);
+    padding: 20px; margin-top: 18px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  }
+  .output-block h4 { margin: 0 0 12px; color: var(--text-main); font-size: 16px; }
+  .policy-text {
+    background: #f9f9f9; border: 1px dashed #ccc; padding: 14px;
+    border-radius: 4px; font-size: 14px; color: var(--text-main); margin: 0; line-height: 1.6;
+  }
+
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6); z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: auto; }
+  .modal-content {
+    background: var(--bg-gray); border-radius: var(--radius);
+    width: 100%; max-width: 750px; max-height: 95vh;
+    display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(20px); transition: transform 0.3s ease; position: relative;
+  }
+  .modal-overlay.show .modal-content { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px; background: none; border: none;
+    font-size: 28px; line-height: 1; color: #999; cursor: pointer; padding: 0; margin: 0;
+    transition: color 0.2s; z-index: 10;
+  }
+  .modal-close:hover { color: var(--text-main); }
+  .modal-body {
+    padding: 24px; overflow-y: auto; flex-grow: 1; border-radius: var(--radius);
+  }
+
+  .close-bottom-btn {
+    display: block; width: 100%; margin-top: 24px; padding: 14px;
+    background: #f0f0f0; color: var(--text-main); border: 1px solid var(--border-gray); border-radius: 4px;
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+  }
+  .close-bottom-btn:hover { background: #e0e0e0; }
+
+  @media (max-width: 768px) {
+    .modal-overlay { padding: 0; }
+    .modal-content { max-height: 100vh; border-radius: 0; }
+    .modal-body { border-radius: 0; padding: 16px; }
+    .modal-close { top: 12px; right: 16px; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 22px; }
+    .card { padding: 18px 16px; }
+    button { width: 100%; margin-right: 0; }
+    .hint .hint-text { width: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Экспертный подбор перехода на ФСБУ 9/2025 и 10/2026</h1>
+
+<div class="progress" id="progress">Шаг 1 из 5</div>
+
+<!-- ШАГ 1. ПРАВО НА УПРОЩЕННЫЙ УЧЕТ -->
+<div class="card" id="step1">
+  <h3>Шаг 1. Есть ли право на упрощённый бухучёт?</h3>
+  <button id="btnYes" onclick="answer1(true)">Да, есть право</button>
+  <button id="btnNo" onclick="answer1(false)">Нет права</button>
+  <div id="step1_result"></div>
+  <button class="next-btn" id="next1" onclick="goTo21()" style="display:none;">Далее</button>
+</div>
+
+<!-- ===== ШАГ 2. КАРТОЧКА С ПОДШАГОМ 2.1 ===== -->
+<div class="card hidden" id="step21">
+  <h3>Шаг 2. Инвентаризация договоров</h3>
+  <p>Отметьте, какие договоры у вас есть.</p>
+
+  <div class="substep">
+    <h4>2.1. Есть договоры, завершенные до 01.01.2025?</h4>
+    <button id="btn21Yes" onclick="answer21(true)">Да</button>
+    <button id="btn21No" onclick="answer21(false)">Нет</button>
+    <div id="result21"></div>
+    <button class="next-btn" id="next21" onclick="goTo22()" style="display:none;">Далее</button>
+  </div>
+</div>
+
+<!-- ===== ШАГ 2.2. ОТДЕЛЬНАЯ КАРТОЧКА ===== -->
+<div class="card hidden" id="step22">
+  <h3>Шаг 2. Инвентаризация договоров</h3>
+  <p>Отметьте, какие договоры у вас есть.</p>
+
+  <div class="substep">
+    <h4>2.2. Есть договоры, завершенные в 2025–2026 году?</h4>
+    <button id="btn22Yes" onclick="answer22(true)">Да</button>
+    <button id="btn22No" onclick="answer22(false)">Нет</button>
+    <div id="subquestions22" class="hidden">
+      <p style="margin-top:12px;">Отметьте, что применимо к этим договорам:</p>
+      
+      <div class="check-list">
+        <label class="check-card">
+          <input type="checkbox" id="q22Transfer">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Есть длительные договоры, выручка по которым признается не в момент перехода контроля, а по мере готовности
+            <span class="hint" tabindex="0" aria-label="Подсказка: примеры договоров с признанием выручки по мере готовности">
+              ?
+              <span class="hint-text" role="tooltip">
+                <b>Примеры договоров с признанием выручки по мере готовности</b> — это договоры, где выполняется хотя бы одно из трёх условий:
+                <ul>
+                  <li><b>Постепенная выгода:</b> заказчик потребляет результат по мере оказания услуг (например, абонентское обслуживание).</li>
+                  <li><b>Постепенный контроль:</b> заказчик контролирует актив уже в процессе его создания (например, стройка на его участке).</li>
+                  <li><b>Уникальный актив:</b> объект создается только под заказчика с правом исполнителя на оплату выполненных работ.</li>
+                </ul>
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q22Related">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Есть связанные между собой договоры
+            <span class="hint" tabindex="0" aria-label="Подсказка: связанные между собой договоры">
+              ?
+              <span class="hint-text" role="tooltip">
+                Два и более договора с одним заказчиком (или его связанными сторонами), которые в бухучете объединяются и учитываются как один единый договор.<br><br>
+                <b>Пример:</b> поставка — один договор, а обязательный монтаж и пусконаладка — второй. Для признания выручки они учитываются как один договор.
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q22Variable">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Общая сумма расчетов по договору корректируется на переменные возмещения
+            <span class="hint" tabindex="0" aria-label="Подсказка: переменные возмещения">
+              ?
+              <span class="hint-text" role="tooltip">
+                Это плавающая часть цены договора, которая зависит от будущих событий и заранее корректирует выручку:
+                <ul>
+                  <li><b>скидки и бонусы</b> (например, ретро-скидка за объем закупок);</li>
+                  <li><b>премии</b> (надбавка за досрочную сдачу работ);</li>
+                  <li><b>штрафы и неустойки</b> (за просрочку или брак);</li>
+                  <li><b>возвраты</b> (ожидаемый возврат товаров покупателем).</li>
+                </ul>
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q22Deferred">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            В договоре есть отсрочка платежа более года
+            <span class="hint" tabindex="0" aria-label="Подсказка: отсрочка платежа более года">
+              ?
+              <span class="hint-text" role="tooltip">
+                В договоре предусмотрено, что оплата за переданный результат (товары, работы, услуги) производится более чем через год после передачи контроля. При наличии такого условия цена сделки корректируется на эффект финансирования.
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q22NonCash">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            В договоре есть неденежная оплата
+            <span class="hint" tabindex="0" aria-label="Подсказка: неденежная оплата">
+              ?
+              <span class="hint-text" role="tooltip">
+                Оплата по договору производится не деньгами, а иным способом: товарами, работами, услугами, имуществом, имущественными правами (мена, бартер, зачёт, оплата в неденежной форме).
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q22ControlMismatch">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Не совпадают момент перехода права собственности и передачи контроля
+            <span class="hint" tabindex="0" aria-label="Подсказка: несовпадение момента перехода права собственности и передачи контроля">
+              ?
+              <span class="hint-text" role="tooltip">
+                Ситуация, когда право собственности переходит к покупателю позже или раньше, чем происходит передача контроля над активом. Для целей ФСБУ 9/2025 выручка признается по моменту передачи контроля, а не по дате перехода права собственности.
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q22Mods">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Предмет или цена договора менялись до 01.01.2025
+            <span class="hint" tabindex="0" aria-label="Подсказка: изменения предмета или цены договора">
+              ?
+              <span class="hint-text" role="tooltip">
+                До 1 января 2025 года в договор вносились изменения: менялся предмет договора (объём, состав, номенклатура, сроки) или цена. Такие изменения учитываются при переходе на ФСБУ 9/2025.
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q22None">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">Ничего из указанного</span>
+        </label>
+      </div>
+      
+      <div id="result22"></div>
+    </div>
+    <button class="next-btn" id="next22" onclick="goTo23()" style="display:none;">Далее</button>
+  </div>
+</div>
+
+<!-- ===== ШАГ 2.3. ОТДЕЛЬНАЯ КАРТОЧКА ===== -->
+<div class="card hidden" id="step23">
+  <h3>Шаг 2. Инвентаризация договоров</h3>
+  <p>Отметьте, какие договоры у вас есть.</p>
+
+  <div class="substep">
+    <h4>2.3. Договоры, не завершенные до 01.01.2027</h4>
+    <button id="btn23Yes" onclick="answer23(true)">Да</button>
+    <button id="btn23No" onclick="answer23(false)">Нет</button>
+    <div id="subquestions23" class="hidden">
+      <p style="margin-top:12px;">Отметьте, что применимо к этим договорам:</p>
+      
+      <div class="check-list">
+        <label class="check-card">
+          <input type="checkbox" id="q23Transfer">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Есть длительные договоры, выручка по которым признается не в момент перехода контроля, а по мере готовности
+            <span class="hint" tabindex="0" aria-label="Подсказка: примеры договоров с признанием выручки по мере готовности">
+              ?
+              <span class="hint-text" role="tooltip">
+                <b>Примеры договоров с признанием выручки по мере готовности</b> — это договоры, где выполняется хотя бы одно из трёх условий:
+                <ul>
+                  <li><b>Постепенная выгода:</b> заказчик потребляет результат по мере оказания услуг (например, абонентское обслуживание).</li>
+                  <li><b>Постепенный контроль:</b> заказчик контролирует актив уже в процессе его создания (например, стройка на его участке).</li>
+                  <li><b>Уникальный актив:</b> объект создается только под заказчика с правом исполнителя на оплату выполненных работ.</li>
+                </ul>
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q23Related">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Есть связанные между собой договоры
+            <span class="hint" tabindex="0" aria-label="Подсказка: связанные между собой договоры">
+              ?
+              <span class="hint-text" role="tooltip">
+                Два и более договора с одним заказчиком (или его связанными сторонами), которые в бухучете объединяются и учитываются как один единый договор.<br><br>
+                <b>Пример:</b> поставка — один договор, а обязательный монтаж и пусконаладка — второй. Для признания выручки они учитываются как один договор.
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q23Variable">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Общая сумма расчетов по договору корректируется на переменные возмещения
+            <span class="hint" tabindex="0" aria-label="Подсказка: переменные возмещения">
+              ?
+              <span class="hint-text" role="tooltip">
+                Это плавающая часть цены договора, которая зависит от будущих событий и заранее корректирует выручку:
+                <ul>
+                  <li><b>скидки и бонусы</b> (например, ретро-скидка за объем закупок);</li>
+                  <li><b>премии</b> (надбавка за досрочную сдачу работ);</li>
+                  <li><b>штрафы и неустойки</b> (за просрочку или брак);</li>
+                  <li><b>возвраты</b> (ожидаемый возврат товаров покупателем).</li>
+                </ul>
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q23Deferred">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            В договоре есть отсрочка платежа более года
+            <span class="hint" tabindex="0" aria-label="Подсказка: отсрочка платежа более года">
+              ?
+              <span class="hint-text" role="tooltip">
+                В договоре предусмотрено, что оплата за переданный результат (товары, работы, услуги) производится более чем через год после передачи контроля. При наличии такого условия цена сделки корректируется на эффект финансирования.
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q23NonCash">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            В договоре есть неденежная оплата
+            <span class="hint" tabindex="0" aria-label="Подсказка: неденежная оплата">
+              ?
+              <span class="hint-text" role="tooltip">
+                Оплата по договору производится не деньгами, а иным способом: товарами, работами, услугами, имуществом, имущественными правами (мена, бартер, зачёт, оплата в неденежной форме).
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q23ControlMismatch">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Не совпадают момент перехода права собственности и передачи контроля
+            <span class="hint" tabindex="0" aria-label="Подсказка: несовпадение момента перехода права собственности и передачи контроля">
+              ?
+              <span class="hint-text" role="tooltip">
+                Ситуация, когда право собственности переходит к покупателю позже или раньше, чем происходит передача контроля над активом. Для целей ФСБУ 9/2025 выручка признается по моменту передачи контроля, а не по дате перехода права собственности.
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q23Mods">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">
+            Предмет или цена договора менялись до 01.01.2025
+            <span class="hint" tabindex="0" aria-label="Подсказка: изменения предмета или цены договора">
+              ?
+              <span class="hint-text" role="tooltip">
+                До 1 января 2025 года в договор вносились изменения: менялся предмет договора (объём, состав, номенклатура, сроки) или цена. Такие изменения учитываются при переходе на ФСБУ 9/2025.
+              </span>
+            </span>
+          </span>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="q23None">
+          <span class="custom-checkbox"></span>
+          <span class="check-label">Ничего из указанного</span>
+        </label>
+      </div>
+      
+      <div id="result23"></div>
+    </div>
+    <button class="next-btn" id="next23" onclick="goToStep3()" style="display:none;">Далее</button>
+  </div>
+</div>
+
+<!-- ШАГ 3. НЕВОЗМОЖНОСТЬ РЕТРОСПЕКТИВЫ -->
+<div class="card hidden" id="step3">
+  <h3>Шаг 3. Возможность надежно пересчитать данные за прошлые периоды</h3>
+  <p>Отметьте, если для вашей организации это невозможно.</p>
+
+  <div id="cannotRestoreBlock" class="check-list">
+    <label class="check-card">
+      <input type="checkbox" id="cannotRestoreExpenseData">
+      <span class="custom-checkbox"></span>
+      <span class="check-label">Невозможно надежно пересчитать данные по расходам за прошлые периоды</span>
+    </label>
+  </div>
+  
+  <div id="step3_partial_result" class="hidden" style="margin-top:16px;"></div>
+
+  <button class="action-btn active-btn" id="step3_next_btn" onclick="goToStep4()">Далее</button>
+</div>
+
+<!-- ШАГ 4. СУЩЕСТВЕННОСТЬ РАЗНИЦЫ -->
+<div class="card hidden" id="step4">
+  <h3>Шаг 4. Будет ли существенна разница в результате пересчета доходов и расходов?</h3>
+  
+  <button id="btn4Yes" onclick="answer4(true)">Да</button>
+  <button id="btn4No" onclick="answer4(false)">Нет</button>
+  
+  <div id="step4_result" style="margin-top:16px;"></div>
+  
+  <button class="action-btn" id="step4_next_btn" onclick="answer2()" style="display:none;">Сформировать результат</button>
+</div>
+
+<!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
+<div class="nav-row">
+  <button class="back-btn" id="backBtn" onclick="goBack()" style="display:none;">← Назад</button>
+  <button class="reset-btn" id="resetBtn" onclick="resetService()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+      <polyline points="21 3 21 9 15 9"/>
+    </svg>
+    Начать заново
+  </button>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО С РЕЗУЛЬТАТОМ -->
+<div class="modal-overlay" id="resultModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()" title="Закрыть">&times;</button>
+    <div class="modal-body">
+      
+      <div id="result_single_column" style="margin-bottom: 24px; background: var(--white); padding: 20px; border-radius: 8px; border: 1px solid var(--border-gray);"></div>
+
+      <!-- Формулировки для учетной политики -->
+      <div class="output-block" style="margin-top: 10px; border-color: #999;">
+        <h4>Формулировка для учётной политики</h4>
+        <p style="margin-bottom:14px; color:#444;">Скачайте формулировки учетной политики по бухгалтерскому учету для доходов и расходов.</p>
+        <button class="download-btn" onclick="downloadPolicy()">⬇ Скачать формулировки (.doc)</button>
+      </div>
+
+      <button class="close-bottom-btn" onclick="closeModal()">Закрыть окно</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let hasSimplified = null;
+let a21 = null;
+let a22 = null;
+let a23 = null;
+let a4 = null; 
+let finalScenario = 0; 
+
+function setProgress(text){ document.getElementById('progress').textContent = text; }
+
+function showStep(id) {
+  ['step1','step21','step22','step23','step3','step4'].forEach(sid => {
+    const el = document.getElementById(sid);
+    if (el) el.classList.toggle('hidden', sid !== id);
+  });
+  document.getElementById('backBtn').style.display = (id === 'step1') ? 'none' : 'inline-flex';
+}
+
+function checkFeaturesInStep2() {
+  const hasFeatures22 = a22 === true && (
+    document.getElementById('q22Transfer').checked ||
+    document.getElementById('q22Related').checked ||
+    document.getElementById('q22Variable').checked ||
+    document.getElementById('q22Deferred').checked ||
+    document.getElementById('q22NonCash').checked ||
+    document.getElementById('q22ControlMismatch').checked ||
+    document.getElementById('q22Mods').checked
+  );
+
+  const hasFeatures23 = a23 === true && (
+    document.getElementById('q23Transfer').checked ||
+    document.getElementById('q23Related').checked ||
+    document.getElementById('q23Variable').checked ||
+    document.getElementById('q23Deferred').checked ||
+    document.getElementById('q23NonCash').checked ||
+    document.getElementById('q23ControlMismatch').checked ||
+    document.getElementById('q23Mods').checked
+  );
+
+  return { hasFeatures22, hasFeatures23, hasAnyFeatures: hasFeatures22 || hasFeatures23 };
+}
+
+/* ========== ШАГ 1 ========== */
+function answer1(val){
+  hasSimplified = val;
+  document.getElementById('btnYes').classList.toggle('selected', val === true);
+  document.getElementById('btnNo').classList.toggle('selected', val === false);
+
+  const resultBox = document.getElementById('step1_result');
+
+  if (val === true) {
+    resultBox.innerHTML = `
+      <div class="result-box">
+        Вы можете перейти на новые ФСБУ «Доходы» и «Расходы» без пересчета прошлых периодов (перспективно). Если у вас есть незакрытые договоры, можно использовать ретроспективный метод — он сделает отчетность максимально точной. Для этого ответьте на вопросы шага 2.
+      </div>
+    `;
+  } else {
+    resultBox.innerHTML = '';
+  }
+
+  const nextBtn = document.getElementById('next1');
+  nextBtn.style.display = 'block';
+  nextBtn.classList.add('active-btn');
+  document.getElementById('resetBtn').classList.add('show');
+  document.getElementById('resetBtn').style.display = 'inline-flex';
+}
+
+function goTo21() {
+  setProgress('Шаг 2.1 из 5');
+  showStep('step21');
+  document.getElementById('step21').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ========== ШАГ 2.1 ========== */
+function answer21(val){
+  a21 = val;
+  document.getElementById('btn21Yes').classList.toggle('selected', val === true);
+  document.getElementById('btn21No').classList.toggle('selected', val === false);
+
+  const res = document.getElementById('result21');
+  if (val === true) {
+    res.innerHTML = `
+      <div class="result-box">
+        <p>При переходе на ФСБУ 9/2025 «Доходы» выручку по договорам, полностью исполненным до 01.01.2025, можно не пересчитывать и не применять к ним новый стандарт (подп. «а» п. 44 ФСБУ 9/2025).</p>
+      </div>
+    `;
+  } else {
+    res.innerHTML = '';
+  }
+
+  const nextBtn = document.getElementById('next21');
+  nextBtn.style.display = 'block';
+  nextBtn.classList.add('active-btn');
+}
+
+function goTo22() {
+  setProgress('Шаг 2.2 из 5');
+  showStep('step22');
+  document.getElementById('step22').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ========== ШАГ 2.2 ========== */
+function answer22(val){
+  a22 = val;
+  document.getElementById('btn22Yes').classList.toggle('selected', val === true);
+  document.getElementById('btn22No').classList.toggle('selected', val === false);
+
+  const sub = document.getElementById('subquestions22');
+  const res = document.getElementById('result22');
+
+  if (val === true) {
+    sub.classList.remove('hidden');
+    res.innerHTML = '';
+  } else {
+    sub.classList.add('hidden');
+    res.innerHTML = '';
+    const nextBtn = document.getElementById('next22');
+    nextBtn.style.display = 'block';
+    nextBtn.classList.add('active-btn');
+  }
+}
+
+function renderResult22(){
+  const res = document.getElementById('result22');
+  const transfer = document.getElementById('q22Transfer').checked;
+  const related = document.getElementById('q22Related').checked;
+  const variable = document.getElementById('q22Variable').checked;
+  const deferred = document.getElementById('q22Deferred').checked;
+  const nonCash = document.getElementById('q22NonCash').checked;
+  const controlMismatch = document.getElementById('q22ControlMismatch').checked;
+  const mods = document.getElementById('q22Mods').checked;
+  const none = document.getElementById('q22None').checked;
+
+  const redistributionItems = [];
+  if (transfer) redistributionItems.push('длительные договоры');
+  if (related) redistributionItems.push('связанные между собой договоры');
+  if (variable) redistributionItems.push('договоры с переменными возмещениями');
+  if (deferred) redistributionItems.push('договоры с отсрочкой');
+  if (nonCash) redistributionItems.push('договоры с неденежной оплатой');
+  if (controlMismatch) redistributionItems.push('договоры с разным моментом перехода права собственности и передачи контроля');
+
+  let html = '';
+
+  if (none && !transfer && !related && !variable && !deferred && !nonCash && !controlMismatch && !mods) {
+    html += `<div class="result-box"><p>Если в завершенных до 01.01.2027 договорах нет особенностей, при переходе на ФСБУ 9/2025 выручку не пересчитывайте.</p></div>`;
+    res.innerHTML = html;
+    const nextBtn = document.getElementById('next22');
+    nextBtn.style.display = 'block';
+    nextBtn.classList.add('active-btn');
+    return;
+  }
+
+  if (!(none && !transfer && !related && !variable && !deferred && !nonCash && !controlMismatch && !mods)) {
+    html += `<h4 style="font-size:16px; margin:16px 0 8px; color:#111;">Можно использовать альтернативный или ретроспективный переход на ФСБУ 9/2025</h4>`;
+  }
+
+  html += `
+    <div class="result-box alt" style="margin-top:16px;">
+      <h5>Альтернативный способ перехода на ФСБУ 9/2025</h5>
+      <p>При переходе на ФСБУ 9/2025 «Доходы» по завершенным договорам до 01.01.2027 выручку не пересчитывайте (подп. «б» п. 45 ФСБУ 9/2025).</p>
+    </div>
+  `;
+
+  const hasRetro = redistributionItems.length > 0 || mods;
+  if (hasRetro) {
+    let retroHtml = `<div class="result-box retro" style="margin-top:12px;">
+      <h5>Ретроспективный способ перехода на ФСБУ 9/2025</h5>`;
+
+    if (redistributionItems.length > 0) {
+      retroHtml += `<p>Перераспределите выручку между периодами, если у вас были ${redistributionItems.join(' / ')}. Если часть выручки должна была быть признана до 01.01.2025, скорректируйте входящее сальдо нераспределенной прибыли (счет 84) и пересчитайте сравнительные показатели за 2025 и 2026 год, как если бы новый стандарт применялся с момента заключения договоров (п. 43 ФСБУ 9/2025).</p>`;
+    }
+
+    if (variable || mods) {
+      retroHtml += `<h5 style="margin-top:12px; margin-bottom:6px; font-size:14px;">Упрощения</h5>`;
+      if (variable) {
+        retroHtml += `<p><b>Переменные возмещения.</b> Можно не пересчитывать выручку исходя из прогнозных оценок ретробонусов, а учесть фактически предоставленные скидки (подп. «б» п. 44 ФСБУ 9/2025).</p>`;
+      }
+      if (mods) {
+        retroHtml += `<p><b>Модификация договоров.</b> При переходе на ФСБУ 9/2025 можно провести единовременную корректировку выручки на 01.01.2025 исходя из итоговых условий договора с учетом всех изменений, если в длительный договор вносились изменения (допсоглашения о цене или объеме) до 01.01.2025 (подп. «в» п. 44 ФСБУ 9/2025).</p>`;
+      }
+    }
+
+    retroHtml += `</div>`;
+    html += retroHtml;
+  }
+
+  res.innerHTML = html;
+  const nextBtn = document.getElementById('next22');
+  nextBtn.style.display = 'block';
+  nextBtn.classList.add('active-btn');
+}
+
+['q22Transfer','q22Related','q22Variable','q22Deferred','q22NonCash','q22ControlMismatch','q22Mods','q22None'].forEach(id => {
+  document.getElementById(id).addEventListener('change', function() {
+    if (id === 'q22None' && this.checked) {
+      ['q22Transfer','q22Related','q22Variable','q22Deferred','q22NonCash','q22ControlMismatch','q22Mods'].forEach(other => {
+        document.getElementById(other).checked = false;
+      });
+    } else if (id !== 'q22None' && this.checked) {
+      document.getElementById('q22None').checked = false;
+    }
+    renderResult22();
+  });
+});
+
+function goTo23() {
+  setProgress('Шаг 2.3 из 5');
+  showStep('step23');
+  document.getElementById('step23').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ========== ШАГ 2.3 ========== */
+function answer23(val){
+  a23 = val;
+  document.getElementById('btn23Yes').classList.toggle('selected', val === true);
+  document.getElementById('btn23No').classList.toggle('selected', val === false);
+
+  const sub = document.getElementById('subquestions23');
+  const res = document.getElementById('result23');
+
+  if (val === true) {
+    sub.classList.remove('hidden');
+    res.innerHTML = '';
+  } else {
+    sub.classList.add('hidden');
+    res.innerHTML = '';
+    const nextBtn = document.getElementById('next23');
+    nextBtn.style.display = 'block';
+    nextBtn.classList.add('active-btn');
+  }
+}
+
+function renderResult23(){
+  const res = document.getElementById('result23');
+  const transfer = document.getElementById('q23Transfer').checked;
+  const related = document.getElementById('q23Related').checked;
+  const variable = document.getElementById('q23Variable').checked;
+  const deferred = document.getElementById('q23Deferred').checked;
+  const nonCash = document.getElementById('q23NonCash').checked;
+  const controlMismatch = document.getElementById('q23ControlMismatch').checked;
+  const mods = document.getElementById('q23Mods').checked;
+  const none = document.getElementById('q23None').checked;
+
+  const redistributionItems = [];
+  if (transfer) redistributionItems.push('длительные договоры');
+  if (related) redistributionItems.push('связанные между собой договоры');
+  if (variable) redistributionItems.push('договоры с переменными возмещениями');
+  if (deferred) redistributionItems.push('договоры с отсрочкой');
+  if (nonCash) redistributionItems.push('договоры с неденежной оплатой');
+  if (controlMismatch) redistributionItems.push('договоры с разным моментом перехода права собственности и передачи контроля');
+
+  let html = '';
+
+  if (none && !transfer && !related && !variable && !deferred && !nonCash && !controlMismatch && !mods) {
+    html += `<div class="result-box"><p>Если в незавершенных на 01.01.2027 договорах нет особенностей, при переходе на ФСБУ 9/2025 корректировки в бухгалтерском учете делать не нужно, а выручка учитывается по новым правилам с момента передачи контроля покупателю.</p></div>`;
+    res.innerHTML = html;
+    const nextBtn = document.getElementById('next23');
+    nextBtn.style.display = 'block';
+    nextBtn.classList.add('active-btn');
+    setProgress('Шаг 2 завершен');
+    return;
+  }
+
+  html += `<h4 style="font-size:16px; margin:16px 0 8px; color:#111;">Можно использовать альтернативный или ретроспективный переход на ФСБУ 9/2025</h4>`;
+
+  html += `
+    <div class="result-box alt" style="margin-top:16px;">
+      <h5>Альтернативный способ перехода на ФСБУ 9/2025</h5>
+      <p>При переходе на ФСБУ 9/2025 по договорам, обязанности по которым не исполнены на 01.01.2027, можно единовременно пересчитать их показатели на 01.01.2027 и отнести разницу на счет 84, не меняя отчетность за 2025–2026 годы (подп. «а» и «б» п. 45 ФСБУ 9/2025).</p>
+    </div>
+  `;
+
+  const hasRetro = redistributionItems.length > 0 || mods;
+  if (hasRetro) {
+    let retroHtml = `<div class="result-box retro" style="margin-top:12px;">
+      <h5>Ретроспективный способ перехода на ФСБУ 9/2025</h5>`;
+
+    if (redistributionItems.length > 0) {
+      retroHtml += `<p>Перераспределите выручку между периодами, если у вас были ${redistributionItems.join(' / ')}. Если часть выручки должна была быть признана до 01.01.2025, скорректируйте входящее сальдо нераспределенной прибыли (счет 84) и пересчитайте сравнительные показатели за 2025 и 2026 год, как если бы новый стандарт применялся с момента заключения договоров (п. 43 ФСБУ 9/2025).</p>`;
+    }
+
+    if (mods) {
+      retroHtml += `<h5 style="margin-top:12px; margin-bottom:6px; font-size:14px;">Упрощения</h5>`;
+      retroHtml += `<p><b>Модификация договоров.</b> При переходе на ФСБУ 9/2025 можно провести единовременную корректировку выручки на 01.01.2025 исходя из итоговых условий договора с учетом всех изменений, если в длительный договор вносились изменения (допсоглашения о цене или объеме) до 01.01.2025 (подп. «в» п. 44 ФСБУ 9/2025).</p>`;
+    }
+
+    retroHtml += `</div>`;
+    html += retroHtml;
+  }
+
+  res.innerHTML = html;
+  const nextBtn = document.getElementById('next23');
+  nextBtn.style.display = 'block';
+  nextBtn.classList.add('active-btn');
+  setProgress('Шаг 2 завершен');
+}
+
+['q23Transfer','q23Related','q23Variable','q23Deferred','q23NonCash','q23ControlMismatch','q23Mods','q23None'].forEach(id => {
+  document.getElementById(id).addEventListener('change', function() {
+    if (id === 'q23None' && this.checked) {
+      ['q23Transfer','q23Related','q23Variable','q23Deferred','q23NonCash','q23ControlMismatch','q23Mods'].forEach(other => {
+        document.getElementById(other).checked = false;
+      });
+    } else if (id !== 'q23None' && this.checked) {
+      document.getElementById('q23None').checked = false;
+    }
+    renderResult23();
+  });
+});
+
+function goToStep3() {
+  const { hasAnyFeatures } = checkFeaturesInStep2();
+  
+  if (!hasAnyFeatures) {
+    setProgress('Шаг 4 из 5');
+    answer2();
+    return;
+  }
+
+  setProgress('Шаг 3 из 5');
+  showStep('step3');
+  document.getElementById('step3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ========== ЛОГИКА ШАГА 3 ========== */
+document.getElementById('cannotRestoreExpenseData').addEventListener('change', renderStep3Result);
+
+function renderStep3Result() {
+  const exp = document.getElementById('cannotRestoreExpenseData').checked;
+  const box = document.getElementById('step3_partial_result');
+  
+  if (exp) {
+    let html = '';
+    html += `<div><h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4>
+    <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Если нельзя надежно рассчитать, как изменились бы затраты и себестоимость в прошлых периодах, прошлые расходы оставляют как есть. Новые правила учета затрат действуют только для тех покупок, списаний и трат, которые случатся после введения изменений.</p></div>`;
+    
+    box.innerHTML = `<div class="result-box alt">${html}</div>`;
+    box.classList.remove('hidden');
+  } else {
+    box.classList.add('hidden');
+  }
+}
+
+function goToStep4() {
+  const { hasFeatures23 } = checkFeaturesInStep2();
+  const exp = document.getElementById('cannotRestoreExpenseData').checked;
+
+  if (exp) {
+    answer2();
+    return;
+  }
+
+  if (hasFeatures23) {
+    setProgress('Шаг 4 из 5');
+    showStep('step4');
+    document.getElementById('step4').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    answer2();
+  }
+}
+
+/* ========== ШАГ 4 ========== */
+function answer4(val) {
+  a4 = val;
+  document.getElementById('btn4Yes').classList.toggle('selected', val === true);
+  document.getElementById('btn4No').classList.toggle('selected', val === false);
+
+  const res = document.getElementById('step4_result');
+  if (val === false) {
+    res.innerHTML = `
+      <div class="result-box alt">
+        <p>Если разница несущественна, прошлые доходы и расходы не пересчитываются. Вы начинаете применять новые правила учета с момента их введения - перспективно (п. 6, 15 ПБУ 1/2008).</p>
+      </div>
+    `;
+  } else {
+    res.innerHTML = `
+      <div class="result-box alt">
+        <p>При переходе на ФСБУ Расходы ретроспективный пересчет обязателен, когда последствия изменения учетной политики оказывают (или способны оказать) существенное влияние на отчетность (п. 15 ПБУ 1/2008). При переходе на ФСБУ Доходы можно использовать альтернативный способ пересчета.</p>
+      </div>
+    `;
+  }
+  
+  const nextBtn = document.getElementById('step4_next_btn');
+  nextBtn.style.display = 'block';
+  nextBtn.classList.add('active-btn');
+}
+
+function goBack() {
+  if (!document.getElementById('step4').classList.contains('hidden')) {
+    if (a4 !== null || checkFeaturesInStep2().hasAnyFeatures) {
+      setProgress('Шаг 3 из 5');
+      showStep('step3');
+    } else {
+      setProgress('Шаг 2.3 из 5');
+      showStep('step23');
+    }
+  } else if (!document.getElementById('step3').classList.contains('hidden')) {
+    setProgress('Шаг 2.3 из 5');
+    showStep('step23');
+  } else if (!document.getElementById('step23').classList.contains('hidden')) {
+    setProgress('Шаг 2.2 из 5');
+    showStep('step22');
+  } else if (!document.getElementById('step22').classList.contains('hidden')) {
+    setProgress('Шаг 2.1 из 5');
+    showStep('step21');
+  } else if (!document.getElementById('step21').classList.contains('hidden')) {
+    setProgress('Шаг 1 из 5');
+    showStep('step1');
+  }
+}
+
+function openModal() {
+  document.getElementById('resultModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('resultModal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('resultModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+/* ========== ЛОГИКА ФИНАЛЬНЫХ РЕЗУЛЬТАТОВ ========== */
+function answer2(){
+  const { hasFeatures22, hasFeatures23, hasAnyFeatures } = checkFeaturesInStep2();
+  const cannotRestoreExp = document.getElementById('cannotRestoreExpenseData').checked;
+
+  let html = '';
+  
+  if (hasSimplified === true) {
+    finalScenario = 1;
+    html = `
+      <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
+      <div style="margin-bottom: 24px;">
+        <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4>
+        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте перспективный способ перехода. Ничего пересчитывать не нужно, новые правила применяются только к операциям с 2027 года.</p>
+      </div>
+      <div>
+        <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4>
+        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте перспективный способ перехода. Ничего пересчитывать не нужно, новые правила применяются только к операциям с 2027 года.</p>
+      </div>
+    `;
+  } else if (cannotRestoreExp) {
+    finalScenario = 4;
+    html = `<h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>`;
+    
+    html += `<div style="margin-bottom: 24px;"><h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4>`;
+    html += `<p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте альтернативный способ перехода. Если в договорах нет особенностей, при переходе на ФСБУ 9/2025 корректировки в бухгалтерском учете делать не нужно, а выручка учитывается по новым правилам с момента передачи контроля покупателю.</p>`;
+    html += `</div>`;
+
+    html += `<div><h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4>`;
+    html += `<p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте перспективный способ перехода. Сравнительные показатели за прошлые годы не пересчитывайте только при документальном подтверждении невозможности надежной оценки.</p>`;
+    html += `</div>`;
+  } else if (a4 === false) { 
+    finalScenario = 5;
+    html = `
+      <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
+      <div style="margin-bottom: 24px;">
+        <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4>
+        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте перспективный способ перехода. Если разница несущественна, прошлые доходы не пересчитываются. Вы начинаете применять новые правила учета с момента их введения - перспективно (п. 15 ПБУ 1/2008).</p>
+      </div>
+      <div>
+        <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4>
+        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте перспективный способ перехода. Если разница несущественна, прошлые расходы не пересчитываются. Вы начинаете применять новые правила учета с момента их введения - перспективно (п. 15 ПБУ 1/2008).</p>
+      </div>
+    `;
+  } else if (a4 === true) { 
+    finalScenario = 6;
+    
+    let featuresText = '';
+    if (hasFeatures22) featuresText += 'длительные договоры / связанные между собой договоры / ';
+    if (hasFeatures23) featuresText += 'договоры с переменными возмещениями / договоры с отсрочкой / договоры с неденежной оплатой / договоры с разным моментом перехода права собственности и передачи контроля';
+    
+    featuresText = featuresText.replace(/ \/ $/, '');
+
+    html = `
+      <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
+      <div style="margin-bottom: 24px;">
+        <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4>
+        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 12px;">Используйте альтернативный способ перехода.</p>
+        
+        <p style="font-size: 13.5px; color: var(--text-main); margin-bottom: 8px;">При переходе на ФСБУ 9/2025 «Доходы» по завершенным договорам до 01.01.2027 выручку не пересчитывайте (подп. «б» п. 45 ФСБУ 9/2025).</p>
+        <p style="font-size: 13.5px; color: var(--text-main); margin-bottom: 0;">При переходе на ФСБУ 9/2025 по договорам, обязанности по которым не исполнены на 01.01.2027, можно единовременно пересчитать их показатели на 01.01.2027 и отнести разницу на счет 84, не меняя отчетность за 2025–2026 годы (подп. «а» и «б» п. 45 ФСБУ 9/2025).</p>
+      </div>
+      <div>
+        <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4>
+        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте ретроспективный способ перехода.</p>
+      </div>
+    `;
+  } else if (hasAnyFeatures) {
+    finalScenario = 3;
+    html = `<h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>`;
+    html += `<div style="margin-bottom: 24px;"><h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4><p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте альтернативный способ перехода.</p></div>`;
+    html += `<div><h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4><p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте ретроспективный способ перехода.</p></div>`;
+  } else {
+    finalScenario = 2;
+    html = `
+      <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
+      <div style="margin-bottom: 24px;">
+        <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4>
+        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте перспективный способ перехода. Если в договорах нет особенностей, при переходе на ФСБУ 9/2025 корректировки в бухгалтерском учете делать не нужно, а выручка учитывается по новым правилам с момента передачи контроля покупателю.</p>
+      </div>
+      <div>
+        <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4>
+        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте перспективный способ перехода. Если в договорах нет особенностей, при переходе на ФСБУ 10/2025 корректировки в бухгалтерском учете делать не нужно.</p>
+      </div>
+    `;
+  }
+
+  document.getElementById('result_single_column').innerHTML = html;
+  setProgress('Результат');
+  openModal();
+}
+
+/* ========== СКАЧИВАНИЕ ФОРМУЛИРОВОК УЧЕТНОЙ ПОЛИТИКИ ========== */
+function downloadPolicy() {
+  const today = new Date().toLocaleDateString('ru-RU');
+  let incomePolicy = '';
+  let expensePolicy = '';
+
+  if (finalScenario === 6 || finalScenario === 3) {
+    incomePolicy = 'Последствия изменения учетной политики, связанные с началом применения ФСБУ 9/2025 «Доходы» и ФСБУ 10/2026 «Расходы», отражаются в бухгалтерской (финансовой) отчетности организации за 2027 год ретроспективно.<br><br><i>Основание: п. 43 ФСБУ 9/2025, п. 2 приказа Минфина от 16.05.2025 № 56н, п. 2 приказа Минфина от 24.04.2026 № 53н, п. 14, 15 ПБУ 1/2008</i><br><br>При отражении последствий изменения учетной политики, связанных с переходом на ФСБУ 9/2025, данный стандарт не применяется к договорам, обязанности по которым полностью исполнены до 1 января 2025 года.<br><i>Основание: подп. "а" п. 44 ФСБУ 9/2025</i><br><br>При отражении последствий изменения учетной политики, связанных с переходом на ФСБУ 9/2025, по договорам, исполненным до 1 января 2027 года, используется информация только о тех скидках, которые были фактически предоставлены контрагенту на дату исполнения обязанностей по договору.<br><i>Основание: подп. "б" п. 44 ФСБУ 9/2025</i><br><br>При переходе на ФСБУ 9/2025 отражается единовременно совокупная корректировка, связанная с определением исполненных и неисполненных обязанностей передать продукцию контрагенту по состоянию на 1 января 2025 года, в отношении всех изменений предмета или цены договора, внесенных до указанной даты, вместо ретроспективного пересчета.<br><i>Основание: подп. "в" п. 44 ФСБУ 9/2025</i>';
+    expensePolicy = 'Последствия изменения учетной политики, связанные с началом применения ФСБУ 10/2026 «Расходы», отражаются в бухгалтерской (финансовой) отчетности организации за 2027 год ретроспективно.<br><br><i>Основание: п. 14, 15 ПБУ 1/2008</i>';
+  } else if (finalScenario === 5) {
+    incomePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 9/2025 «Доходы» отражаются перспективно.<br><br><i>Основание: п. 15.1 ПБУ 1/2008</i>';
+    expensePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 10/2026 «Расходы» отражаются перспективно.<br><br><i>Основание: п. 15.1 ПБУ 1/2008</i>';
+  } else if (finalScenario === 1 || finalScenario === 4) {
+    incomePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 9/2025 «Доходы» отражаются перспективно.<br><br><i>Основание: п. 46 ФСБУ 9/2025, п. 2 приказа Минфина от 16.05.2025 № 56н, пункт 15.1 ПБУ 1/2008</i>';
+    expensePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 10/2026 «Расходы» отражаются перспективно.<br><br><i>Основание: п. 15.1 ПБУ 1/2008</i>';
+  } else {
+    incomePolicy = 'Последствия изменения учетной политики, связанные с началом применения ФСБУ 9/2025 «Доходы», отражаются в бухгалтерской (финансовой) отчетности за 2027 год без пересчета сравнительных показателей за периоды, предшествующие отчетному. Последствия изменения учетной политики, связанные с началом применения ФСБУ 9/2025 «Доходы», отражаются на начало 2027 года посредством единовременной корректировки нераспределенной прибыли и соответствующих статей бухгалтерского баланса.<br><br><i>Основание: п. 45 ФСБУ 9/2025, п. 2 приказа Минфина от 16.05.2025 № 56н</i><br><br>Последствия изменения учетной политики отражаются только в отношении договоров с контрагентами, обязанности по которым не исполнены на начало 2027 года.<br><br><i>Основание: подп. "б" п. 45 ФСБУ 9/2025</i>';
+    expensePolicy = 'Последствия изменения учетной политики, связанные с началом применения ФСБУ 10/2026 «Расходы», отражаются в бухгалтерской (финансовой) отчетности организации за 2027 год ретроспективно.<br><br><i>Основание: п. 14, 15 ПБУ 1/2008</i>';
+  }
+
+  const html = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>Формулировки учетной политики</title>
+<style>
+  body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; margin: 2cm; }
+  h1 { font-size: 14pt; text-align: center; margin: 0 0 6pt; }
+  h2 { font-size: 12pt; margin: 16pt 0 6pt; }
+  p { margin: 6pt 0; text-align: justify; }
+</style></head>
+<body>
+
+<h1>ФОРМУЛИРОВКИ УЧЕТНОЙ ПОЛИТИКИ<br>для целей бухгалтерского учета<br>в связи с началом применения ФСБУ 9/2025 «Доходы» и ФСБУ 10/2026 «Расходы»</h1>
+
+<h2>1. В части доходов (ФСБУ 9/2025)</h2>
+<p>${incomePolicy}</p>
+
+<h2>2. В части расходов (ФСБУ 10/2026)</h2>
+<p>${expensePolicy}</p>
+
+<p style="margin-top: 24pt; text-align: right;">Дата: «___» __________ 20__ г.</p>
+
+</body></html>`;
+
+  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Формулировки_учетной_политики_ФСБУ_9_и_10_' + today.replace(/\./g, '-') + '.doc';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function resetService() {
+  hasSimplified = null;
+  a21 = null; a22 = null; a23 = null; a4 = null;
+  finalScenario = 0;
+
+  document.getElementById('btnYes').classList.remove('selected');
+  document.getElementById('btnNo').classList.remove('selected');
+  document.getElementById('step1_result').innerHTML = '';
+
+  document.getElementById('btn21Yes').classList.remove('selected');
+  document.getElementById('btn21No').classList.remove('selected');
+  document.getElementById('btn22Yes').classList.remove('selected');
+  document.getElementById('btn22No').classList.remove('selected');
+  document.getElementById('btn23Yes').classList.remove('selected');
+  document.getElementById('btn23No').classList.remove('selected');
+
+  document.getElementById('btn4Yes').classList.remove('selected');
+  document.getElementById('btn4No').classList.remove('selected');
+  document.getElementById('step4_result').innerHTML = '';
+
+  document.getElementById('result21').innerHTML = '';
+  document.getElementById('result22').innerHTML = '';
+  document.getElementById('result23').innerHTML = '';
+  document.getElementById('step3_partial_result').innerHTML = '';
+  document.getElementById('step3_partial_result').classList.add('hidden');
+
+  document.getElementById('subquestions22').classList.add('hidden');
+  document.getElementById('subquestions23').classList.add('hidden');
+
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  checkboxes.forEach(cb => cb.checked = false);
+
+  const nextBtns = ['next1','next21','next22','next23','step4_next_btn'];
+  nextBtns.forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.style.display = 'none';
+      btn.classList.remove('active-btn');
+    }
+  });
+
+  document.getElementById('resetBtn').classList.remove('show');
+  document.getElementById('backBtn').style.display = 'none';
+
+  document.getElementById('result_single_column').innerHTML = '';
+
+  showStep('step1');
+  setProgress('Шаг 1 из 5');
+  closeModal();
+}
+</script>
+</body></html>
