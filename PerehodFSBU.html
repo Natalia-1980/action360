@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Как перейти на ФСБУ 9/2025 и 10/2026</title>
-<!-- Библиотека для автоматического изменения высоты iframe на стороне родительской страницы -->
 <script src="https://artservice.glavbukh.ru/lib/iframeResizer.contentWindow.min.js"></script>
 <style>
   :root {
@@ -24,16 +23,44 @@
     
     --radius: 8px;
   }
-  * { box-sizing: border-box; }
+
+  /* ---- БАЗОВЫЕ ПРАВИЛА ДЛЯ «РЕЗИНОВОСТИ» ---- */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* убираем возможный горизонтальный скролл внутри iframe */
+    overflow-x: hidden;
+    /* важно: iframeResizer любит height:auto у html/body */
+    height: auto;
+  }
+
   body {
     font-family: "Proxima Nova", Arial, Helvetica, sans-serif;
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 40px 16px 56px;
+    /* НЕ фиксируем max-width — контент тянется по ширине контейнера/iframe */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;                 /* критично для flex/grid-контекстов */
+    margin: 0;
+    /* отступы оставляем, но через padding на контейнере, а не на body */
+    padding: 0;
     background: var(--bg-gray);
     color: var(--text-main);
     line-height: 1.5;
+    overflow-x: hidden;           /* страховка от горизонтального скролла */
+    -webkit-text-size-adjust: 100%;
   }
+
+  /* Внутренний контейнер задаёт комфортную ширину и центрирует */
+  .app-container {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 16px 56px;
+    min-width: 0;
+  }
+
   h1 { font-size: 26px; line-height: 1.25; margin: 0 0 16px; color: var(--text-main); }
   .progress {
     display: inline-block; font-size: 12px; font-weight: 600;
@@ -43,6 +70,11 @@
   .card {
     background: var(--white); border: 1px solid var(--border-gray); border-radius: var(--radius);
     padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    /* карточка не должна вылезать за контейнер */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
   }
   .hidden { display: none !important; }
   h3 { font-size: 18px; margin: 0 0 12px; color: var(--text-main); }
@@ -53,6 +85,7 @@
     border-radius: 4px; padding: 10px 20px; margin: 6px 8px 6px 0;
     cursor: pointer; font-size: 14px; font-weight: 600; transition: all .15s ease;
     border: 1px solid transparent;
+    max-width: 100%;
   }
   
   button:not(.next-btn):not(.back-btn):not(.reset-btn):not(.action-btn):not(.download-btn) {
@@ -125,6 +158,8 @@
     border: 1px solid var(--border-gray); border-radius: 6px;
     cursor: pointer; transition: border-color .15s ease;
     font-size: 14px; color: var(--text-main); font-weight: 400;
+    min-width: 0;
+    max-width: 100%;
   }
   .check-card:hover { border-color: #9CA3AF; }
   
@@ -149,6 +184,12 @@
     color: var(--brand-red); font-weight: 500;
   }
 
+  .check-label {
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
   .hint {
     position: relative; display: inline-flex; align-items: center; justify-content: center;
     width: 18px; height: 18px; border-radius: 50%; background: #e8e8e8; color: #555;
@@ -163,6 +204,7 @@
     padding: 12px 14px; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease, visibility .15s ease;
     z-index: 50; text-align: left;
+    overflow-wrap: break-word;
   }
   .hint .hint-text::after {
     content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
@@ -176,6 +218,7 @@
   .result-box {
     background: var(--green-soft); border-left: 4px solid var(--green); color: #3d5c12;
     font-size: 14px; border-radius: 4px; padding: 14px 16px; margin: 14px 0; line-height: 1.45;
+    overflow-wrap: break-word;
   }
   .result-box.alt, .result-box.retro {
     background: var(--brand-soft); border-left-color: var(--brand-red); color: #7a1217;
@@ -187,6 +230,7 @@
   .output-block {
     background: var(--white); border: 1px solid var(--border-gray); border-radius: var(--radius);
     padding: 20px; margin-top: 18px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    max-width: 100%;
   }
   .output-block h4 { margin: 0 0 12px; color: var(--text-main); font-size: 16px; }
   .policy-text {
@@ -199,6 +243,8 @@
     background: rgba(0, 0, 0, 0.6); z-index: 1000;
     display: flex; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px;
+    /* критично: модалка не должна шире вьюпорта */
+    overflow-x: hidden;
   }
   .modal-overlay.show { opacity: 1; pointer-events: auto; }
   .modal-content {
@@ -206,6 +252,7 @@
     width: 100%; max-width: 750px; max-height: 95vh;
     display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     transform: translateY(20px); transition: transform 0.3s ease; position: relative;
+    min-width: 0;
   }
   .modal-overlay.show .modal-content { transform: translateY(0); }
   .modal-close {
@@ -216,6 +263,7 @@
   .modal-close:hover { color: var(--text-main); }
   .modal-body {
     padding: 24px; overflow-y: auto; flex-grow: 1; border-radius: var(--radius);
+    min-width: 0;
   }
 
   .close-bottom-btn {
@@ -225,7 +273,9 @@
   }
   .close-bottom-btn:hover { background: #e0e0e0; }
 
+  /* ---- АДАПТИВНОСТЬ ---- */
   @media (max-width: 768px) {
+    .app-container { padding: 24px 12px 40px; }
     .modal-overlay { padding: 0; }
     .modal-content { max-height: 100vh; border-radius: 0; }
     .modal-body { border-radius: 0; padding: 16px; }
@@ -236,12 +286,19 @@
     .card { padding: 18px 16px; }
     button { width: 100%; margin-right: 0; }
     .hint .hint-text { width: 260px; }
+    .app-container { padding: 20px 10px 36px; }
   }
+
+  /* ---- ЖЁСТКАЯ СТРАХОВКА ОТ ГОРИЗОНТАЛЬНОГО СКРОЛЛА ---- */
+  img, svg, video, iframe, table { max-width: 100%; height: auto; }
+  pre, code { white-space: pre-wrap; word-break: break-word; }
 </style>
 </head>
 <body>
 
-<h1>Экспертный подбор перехода на ФСБУ 9/2025 и 10/2026</h1>
+<div class="app-container">
+
+<h1>Как перейти на ФСБУ 9/2025 и 10/2026</h1>
 
 <div class="progress" id="progress">Шаг 1 из 3</div>
 
@@ -571,6 +628,8 @@
   </button>
 </div>
 
+</div> <!-- /app-container -->
+
 <!-- МОДАЛЬНОЕ ОКНО С РЕЗУЛЬТАТОМ -->
 <div class="modal-overlay" id="resultModal">
   <div class="modal-content">
@@ -600,12 +659,35 @@ let finalScenario = 0;
 
 function setProgress(text){ document.getElementById('progress').textContent = text; }
 
+/* ---- ПОКАЗ ШАГА БЕЗ ПЕРЕПРЫГИВАНИЯ НАВЕРХ ---- */
 function showStep(id) {
+  // запоминаем текущую позицию скролла
+  const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
   ['step1','step21','step22','step23','step3'].forEach(sid => {
     const el = document.getElementById(sid);
     if (el) el.classList.toggle('hidden', sid !== id);
   });
   document.getElementById('backBtn').style.display = (id === 'step1') ? 'none' : 'inline-flex';
+
+  // восстанавливаем позицию скролла
+  window.scrollTo(0, scrollY);
+
+  // при необходимости мягко доводим карточку до видимости,
+  // но НЕ скроллим к началу страницы
+  const target = document.getElementById(id);
+  if (target) {
+    const rect = target.getBoundingClientRect();
+    const viewH = window.innerHeight || document.documentElement.clientHeight;
+    // если карточка целиком ниже вьюпорта — аккуратно подскроллим к её началу
+    if (rect.top > viewH - 80) {
+      // block:'nearest' не дёргает страницу, если элемент уже виден
+      target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (rect.bottom < 80) {
+      // карточка выше вьюпорта — тоже подскроллим мягко
+      target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
 }
 
 function checkFeaturesInStep2() {
@@ -660,7 +742,6 @@ function answer1(val){
 function goTo21() {
   setProgress('Шаг 2.1 из 3');
   showStep('step21');
-  document.getElementById('step21').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /* ========== ШАГ 2.1 ========== */
@@ -688,7 +769,6 @@ function answer21(val){
 function goTo22() {
   setProgress('Шаг 2.2 из 3');
   showStep('step22');
-  document.getElementById('step22').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /* ========== ШАГ 2.2 ========== */
@@ -798,7 +878,6 @@ function renderResult22(){
 function goTo23() {
   setProgress('Шаг 2.3 из 3');
   showStep('step23');
-  document.getElementById('step23').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /* ========== ШАГ 2.3 ========== */
@@ -920,7 +999,6 @@ function renderResult23(){
 function goToStep3() {
   setProgress('Шаг 3 из 3');
   showStep('step3');
-  document.getElementById('step3').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /* ========== ЛОГИКА ШАГА 3 ========== */
@@ -982,7 +1060,6 @@ function answer2(){
   // ---- СЦЕНАРИЙ 1: есть право на упрощённый учёт ----
   if (hasSimplified === true) {
     if (!hasAnyFeatures) {
-      // 1а: право есть + в 2.2/2.3 «Нет» или «Ничего из указанного»
       finalScenario = 6;
       html = `
         <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
@@ -996,7 +1073,6 @@ function answer2(){
         </div>
       `;
     } else {
-      // 1б: право есть + есть особенности в 2.2/2.3
       finalScenario = 1;
       html = `
         <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
