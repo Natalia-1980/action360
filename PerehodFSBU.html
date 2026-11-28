@@ -24,35 +24,27 @@
     --radius: 8px;
   }
 
-  /* ---- БАЗОВЫЕ ПРАВИЛА ДЛЯ «РЕЗИНОВОСТИ» ---- */
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
+  *, *::before, *::after { box-sizing: border-box; }
 
   html {
-    /* убираем возможный горизонтальный скролл внутри iframe */
     overflow-x: hidden;
-    /* важно: iframeResizer любит height:auto у html/body */
     height: auto;
   }
 
   body {
     font-family: "Proxima Nova", Arial, Helvetica, sans-serif;
-    /* НЕ фиксируем max-width — контент тянется по ширине контейнера/iframe */
     width: 100%;
     max-width: 100%;
-    min-width: 0;                 /* критично для flex/grid-контекстов */
+    min-width: 0;
     margin: 0;
-    /* отступы оставляем, но через padding на контейнере, а не на body */
     padding: 0;
     background: var(--bg-gray);
     color: var(--text-main);
     line-height: 1.5;
-    overflow-x: hidden;           /* страховка от горизонтального скролла */
+    overflow-x: hidden;
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Внутренний контейнер задаёт комфортную ширину и центрирует */
   .app-container {
     width: 100%;
     max-width: 860px;
@@ -70,7 +62,6 @@
   .card {
     background: var(--white); border: 1px solid var(--border-gray); border-radius: var(--radius);
     padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    /* карточка не должна вылезать за контейнер */
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -243,7 +234,6 @@
     background: rgba(0, 0, 0, 0.6); z-index: 1000;
     display: flex; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px;
-    /* критично: модалка не должна шире вьюпорта */
     overflow-x: hidden;
   }
   .modal-overlay.show { opacity: 1; pointer-events: auto; }
@@ -273,7 +263,6 @@
   }
   .close-bottom-btn:hover { background: #e0e0e0; }
 
-  /* ---- АДАПТИВНОСТЬ ---- */
   @media (max-width: 768px) {
     .app-container { padding: 24px 12px 40px; }
     .modal-overlay { padding: 0; }
@@ -289,7 +278,6 @@
     .app-container { padding: 20px 10px 36px; }
   }
 
-  /* ---- ЖЁСТКАЯ СТРАХОВКА ОТ ГОРИЗОНТАЛЬНОГО СКРОЛЛА ---- */
   img, svg, video, iframe, table { max-width: 100%; height: auto; }
   pre, code { white-space: pre-wrap; word-break: break-word; }
 </style>
@@ -311,7 +299,7 @@
   <button class="next-btn" id="next1" onclick="goTo21()" style="display:none;">Далее</button>
 </div>
 
-<!-- ===== ШАГ 2. КАРТОЧКА С ПОДШАГОМ 2.1 ===== -->
+<!-- ===== ШАГ 2.1 ===== -->
 <div class="card hidden" id="step21">
   <h3>Шаг 2. Инвентаризация договоров</h3>
   <p>Отметьте, какие договоры у вас есть.</p>
@@ -325,7 +313,7 @@
   </div>
 </div>
 
-<!-- ===== ШАГ 2.2. ОТДЕЛЬНАЯ КАРТОЧКА ===== -->
+<!-- ===== ШАГ 2.2 ===== -->
 <div class="card hidden" id="step22">
   <h3>Шаг 2. Инвентаризация договоров</h3>
   <p>Отметьте, какие договоры у вас есть.</p>
@@ -461,7 +449,7 @@
   </div>
 </div>
 
-<!-- ===== ШАГ 2.3. ОТДЕЛЬНАЯ КАРТОЧКА ===== -->
+<!-- ===== ШАГ 2.3 ===== -->
 <div class="card hidden" id="step23">
   <h3>Шаг 2. Инвентаризация договоров</h3>
   <p>Отметьте, какие договоры у вас есть.</p>
@@ -598,7 +586,7 @@
   </div>
 </div>
 
-<!-- ШАГ 3. НЕВОЗМОЖНОСТЬ РЕТРОСПЕКТИВЫ -->
+<!-- ШАГ 3 -->
 <div class="card hidden" id="step3">
   <h3>Шаг 3. Возможность надежно пересчитать данные за прошлые периоды</h3>
   <p>Отметьте, если для вашей организации это невозможно.</p>
@@ -616,7 +604,7 @@
   <button class="action-btn active-btn" id="step3_next_btn" onclick="answer2()">Сформировать результат</button>
 </div>
 
-<!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
+<!-- НИЖНЯЯ ПАНЕЛЬ -->
 <div class="nav-row">
   <button class="back-btn" id="backBtn" onclick="goBack()" style="display:none;">← Назад</button>
   <button class="reset-btn" id="resetBtn" onclick="resetService()">
@@ -630,7 +618,7 @@
 
 </div> <!-- /app-container -->
 
-<!-- МОДАЛЬНОЕ ОКНО С РЕЗУЛЬТАТОМ -->
+<!-- МОДАЛКА -->
 <div class="modal-overlay" id="resultModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal()" title="Закрыть">&times;</button>
@@ -638,7 +626,6 @@
       
       <div id="result_single_column" style="margin-bottom: 24px; background: var(--white); padding: 20px; border-radius: 8px; border: 1px solid var(--border-gray);"></div>
 
-      <!-- Формулировки для учетной политики -->
       <div class="output-block" style="margin-top: 10px; border-color: #999;">
         <h4>Формулировка для учётной политики</h4>
         <p style="margin-bottom:14px; color:#444;">Скачайте формулировки учетной политики по бухгалтерскому учету для доходов и расходов.</p>
@@ -659,9 +646,26 @@ let finalScenario = 0;
 
 function setProgress(text){ document.getElementById('progress').textContent = text; }
 
-/* ---- ПОКАЗ ШАГА БЕЗ ПЕРЕПРЫГИВАНИЯ НАВЕРХ ---- */
-function showStep(id) {
-  // запоминаем текущую позицию скролла
+/* =========================================================
+   СКРОЛЛ-ХЕЛПЕРЫ
+   ========================================================= */
+
+// Плавно поднимает к верхней границе карточки (с отступом сверху),
+// чтобы заголовок шага был виден.
+function scrollToCardTop(cardId, offset) {
+  const el = document.getElementById(cardId);
+  if (!el) return;
+  const topGap = (typeof offset === 'number') ? offset : 12;
+  const rect = el.getBoundingClientRect();
+  const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+  const targetY = Math.max(0, rect.top + scrollY - topGap);
+  window.scrollTo({ top: targetY, behavior: 'smooth' });
+}
+
+// Показывает шаг. Если needScrollTop === true — принудительно
+// прокручивает к началу карточки (для перехода «Далее» из шагов 2.2 и 2.3).
+// Если false — сохраняет текущую позицию скролла (мягкий режим).
+function showStep(id, needScrollTop) {
   const scrollY = window.pageYOffset || document.documentElement.scrollTop;
 
   ['step1','step21','step22','step23','step3'].forEach(sid => {
@@ -670,23 +674,14 @@ function showStep(id) {
   });
   document.getElementById('backBtn').style.display = (id === 'step1') ? 'none' : 'inline-flex';
 
-  // восстанавливаем позицию скролла
-  window.scrollTo(0, scrollY);
-
-  // при необходимости мягко доводим карточку до видимости,
-  // но НЕ скроллим к началу страницы
-  const target = document.getElementById(id);
-  if (target) {
-    const rect = target.getBoundingClientRect();
-    const viewH = window.innerHeight || document.documentElement.clientHeight;
-    // если карточка целиком ниже вьюпорта — аккуратно подскроллим к её началу
-    if (rect.top > viewH - 80) {
-      // block:'nearest' не дёргает страницу, если элемент уже виден
-      target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    } else if (rect.bottom < 80) {
-      // карточка выше вьюпорта — тоже подскроллим мягко
-      target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+  if (needScrollTop) {
+    // после переключения даём браузеру отрисовать карточку и скроллим к её верху
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => scrollToCardTop(id));
+    });
+  } else {
+    // восстанавливаем позицию, чтобы не было прыжка
+    window.scrollTo(0, scrollY);
   }
 }
 
@@ -741,7 +736,8 @@ function answer1(val){
 
 function goTo21() {
   setProgress('Шаг 2.1 из 3');
-  showStep('step21');
+  // переход из шага 1 — сохраняем позицию (не дёргаем наверх)
+  showStep('step21', false);
 }
 
 /* ========== ШАГ 2.1 ========== */
@@ -768,7 +764,8 @@ function answer21(val){
 
 function goTo22() {
   setProgress('Шаг 2.2 из 3');
-  showStep('step22');
+  // переход из 2.1 — сохраняем позицию
+  showStep('step22', false);
 }
 
 /* ========== ШАГ 2.2 ========== */
@@ -877,7 +874,8 @@ function renderResult22(){
 
 function goTo23() {
   setProgress('Шаг 2.3 из 3');
-  showStep('step23');
+  // ВАЖНО: после чек-боксов поднимаем экран к началу шага 2.3
+  showStep('step23', true);
 }
 
 /* ========== ШАГ 2.3 ========== */
@@ -998,10 +996,11 @@ function renderResult23(){
 
 function goToStep3() {
   setProgress('Шаг 3 из 3');
-  showStep('step3');
+  // ВАЖНО: после чек-боксов поднимаем экран к началу шага 3
+  showStep('step3', true);
 }
 
-/* ========== ЛОГИКА ШАГА 3 ========== */
+/* ========== ШАГ 3 ========== */
 document.getElementById('cannotRestoreExpenseData').addEventListener('change', renderStep3Result);
 
 function renderStep3Result() {
@@ -1023,16 +1022,16 @@ function renderStep3Result() {
 function goBack() {
   if (!document.getElementById('step3').classList.contains('hidden')) {
     setProgress('Шаг 2.3 из 3');
-    showStep('step23');
+    showStep('step23', false);
   } else if (!document.getElementById('step23').classList.contains('hidden')) {
     setProgress('Шаг 2.2 из 3');
-    showStep('step22');
+    showStep('step22', false);
   } else if (!document.getElementById('step22').classList.contains('hidden')) {
     setProgress('Шаг 2.1 из 3');
-    showStep('step21');
+    showStep('step21', false);
   } else if (!document.getElementById('step21').classList.contains('hidden')) {
     setProgress('Шаг 1 из 3');
-    showStep('step1');
+    showStep('step1', false);
   }
 }
 
@@ -1050,14 +1049,13 @@ document.getElementById('resultModal').addEventListener('click', function(e) {
   if (e.target === this) closeModal();
 });
 
-/* ========== ЛОГИКА ФИНАЛЬНЫХ РЕЗУЛЬТАТОВ ========== */
+/* ========== ФИНАЛЬНЫЕ РЕЗУЛЬТАТЫ ========== */
 function answer2(){
   const { hasFeatures22, hasFeatures23, hasAnyFeatures } = checkFeaturesInStep2();
   const cannotRestoreExp = document.getElementById('cannotRestoreExpenseData').checked;
 
   let html = '';
 
-  // ---- СЦЕНАРИЙ 1: есть право на упрощённый учёт ----
   if (hasSimplified === true) {
     if (!hasAnyFeatures) {
       finalScenario = 6;
@@ -1088,7 +1086,6 @@ function answer2(){
     }
   }
 
-  // ---- СЦЕНАРИЙ: нет права + есть особенности в 2.2/2.3 ----
   else if (hasSimplified === false && hasAnyFeatures) {
     html = `<h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>`;
     html += `<div style="margin-bottom: 24px;">
@@ -1138,7 +1135,6 @@ function answer2(){
     }
   }
 
-  // ---- СЦЕНАРИЙ: нет права + особенностей нет ----
   else {
     finalScenario = 2;
     html = `
@@ -1159,7 +1155,7 @@ function answer2(){
   openModal();
 }
 
-/* ========== СКАЧИВАНИЕ ФОРМУЛИРОВОК УЧЕТНОЙ ПОЛИТИКИ ========== */
+/* ========== СКАЧИВАНИЕ ========== */
 function downloadPolicy() {
   const today = new Date().toLocaleDateString('ru-RU');
   let incomePolicy = '';
@@ -1265,7 +1261,7 @@ function resetService() {
 
   document.getElementById('result_single_column').innerHTML = '';
 
-  showStep('step1');
+  showStep('step1', false);
   setProgress('Шаг 1 из 3');
   closeModal();
 }
