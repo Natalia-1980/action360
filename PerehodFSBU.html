@@ -26,10 +26,7 @@
 
   *, *::before, *::after { box-sizing: border-box; }
 
-  html {
-    overflow-x: hidden;
-    height: auto;
-  }
+  html { overflow-x: hidden; height: auto; }
 
   body {
     font-family: "Proxima Nova", Arial, Helvetica, sans-serif;
@@ -62,9 +59,7 @@
   .card {
     background: var(--white); border: 1px solid var(--border-gray); border-radius: var(--radius);
     padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
+    width: 100%; max-width: 100%; min-width: 0;
     overflow-wrap: break-word;
   }
   .hidden { display: none !important; }
@@ -75,8 +70,7 @@
   button {
     border-radius: 4px; padding: 10px 20px; margin: 6px 8px 6px 0;
     cursor: pointer; font-size: 14px; font-weight: 600; transition: all .15s ease;
-    border: 1px solid transparent;
-    max-width: 100%;
+    border: 1px solid transparent; max-width: 100%;
   }
   
   button:not(.next-btn):not(.back-btn):not(.reset-btn):not(.action-btn):not(.download-btn) {
@@ -97,33 +91,20 @@
     padding: 12px 32px; font-size: 15px; border-radius: 4px; margin-top: 16px;
     display: block; 
   }
-  button.next-btn:hover, button.action-btn:hover {
-    background: var(--btn-pink-hover);
-  }
-  
-  button.next-btn.active-btn, button.action-btn.active-btn {
-    background: var(--brand-red);
-  }
-  button.next-btn.active-btn:hover, button.action-btn.active-btn:hover {
-    background: var(--brand-dark);
-  }
+  button.next-btn:hover, button.action-btn:hover { background: var(--btn-pink-hover); }
+  button.next-btn.active-btn, button.action-btn.active-btn { background: var(--brand-red); }
+  button.next-btn.active-btn:hover, button.action-btn.active-btn:hover { background: var(--brand-dark); }
 
   button.download-btn {
     background: var(--brand-red); color: var(--white); border: none;
     padding: 12px 24px; font-size: 14px; border-radius: 4px; margin-top: 10px;
     display: inline-block;
   }
-  button.download-btn:hover {
-    background: var(--brand-dark);
-  }
+  button.download-btn:hover { background: var(--brand-dark); }
 
   .nav-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 16px;
-    gap: 8px;
-    flex-wrap: wrap;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 16px; gap: 8px; flex-wrap: wrap;
   }
   
   .nav-row .back-btn {
@@ -140,17 +121,14 @@
   .reset-btn:hover { background: #F9FAFB; color: var(--brand-red); border-color: var(--brand-red); }
   .reset-btn.show { display: inline-flex; align-items: center; gap: 6px; }
 
-  .check-list {
-    display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;
-  }
+  .check-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
   .check-card {
     display: flex; align-items: center; gap: 14px;
     padding: 14px 16px; background: var(--white);
     border: 1px solid var(--border-gray); border-radius: 6px;
     cursor: pointer; transition: border-color .15s ease;
     font-size: 14px; color: var(--text-main); font-weight: 400;
-    min-width: 0;
-    max-width: 100%;
+    min-width: 0; max-width: 100%;
   }
   .check-card:hover { border-color: #9CA3AF; }
   
@@ -176,9 +154,7 @@
   }
 
   .check-label {
-    min-width: 0;
-    overflow-wrap: break-word;
-    word-break: break-word;
+    min-width: 0; overflow-wrap: break-word; word-break: break-word;
   }
 
   .hint {
@@ -194,8 +170,7 @@
     border: 1px solid var(--border-gray); font-size: 12.5px; font-weight: 400; line-height: 1.5;
     padding: 12px 14px; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease, visibility .15s ease;
-    z-index: 50; text-align: left;
-    overflow-wrap: break-word;
+    z-index: 50; text-align: left; overflow-wrap: break-word;
   }
   .hint .hint-text::after {
     content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
@@ -288,24 +263,37 @@
 
 <h1>Как перейти на ФСБУ 9/2025 и 10/2026</h1>
 
-<div class="progress" id="progress">Шаг 1 из 3</div>
+<div class="progress" id="progress">Шаг 1 из 4</div>
 
 <!-- ШАГ 1. ПРАВО НА УПРОЩЕННЫЙ УЧЕТ -->
 <div class="card" id="step1">
   <h3>Шаг 1. Есть ли право на упрощённый бухучёт?</h3>
   <button id="btnYes" onclick="answer1(true)">Да, есть право</button>
   <button id="btnNo" onclick="answer1(false)">Нет права</button>
+  <!-- Плашка убрана, оставлен пустой контейнер для совместимости -->
   <div id="step1_result"></div>
-  <button class="next-btn" id="next1" onclick="goTo21()" style="display:none;">Далее</button>
+  <button class="next-btn" id="next1" onclick="goToStep2Choice()" style="display:none;">Далее</button>
 </div>
 
-<!-- ===== ШАГ 2.1 ===== -->
+<!-- ШАГ 2. ВЫБОР СПОСОБА ПЕРЕХОДА (только если есть право) -->
+<div class="card hidden" id="step2choice">
+  <h3>Шаг 2. Вам доступен перспективный переход</h3>
+  <div class="result-box">
+    Вам доступен перспективный переход. Вы вправе не пересчитывать прошлые периоды и не корректировать входящие остатки. Если для вас важна максимальная достоверность отчётности, можно пройти инвентаризацию договоров и при необходимости применить ретроспективный подход.
+  </div>
+  <button id="btnPersp" onclick="answer2Choice('persp')">Выбрать перспективный переход</button>
+  <button id="btnReliable" onclick="answer2Choice('reliable')">Выбрать более достоверную отчётность</button>
+  <div id="step2choice_result"></div>
+  <button class="next-btn" id="next2choice" onclick="goTo21()" style="display:none;">Далее</button>
+</div>
+
+<!-- ===== ШАГ 3.1 ===== -->
 <div class="card hidden" id="step21">
-  <h3>Шаг 2. Инвентаризация договоров</h3>
+  <h3>Шаг 3. Инвентаризация договоров</h3>
   <p>Отметьте, какие договоры у вас есть.</p>
 
   <div class="substep">
-    <h4>2.1. Есть договоры, завершенные до 01.01.2025?</h4>
+    <h4>3.1. Есть договоры, завершенные до 01.01.2025?</h4>
     <button id="btn21Yes" onclick="answer21(true)">Да</button>
     <button id="btn21No" onclick="answer21(false)">Нет</button>
     <div id="result21"></div>
@@ -313,13 +301,13 @@
   </div>
 </div>
 
-<!-- ===== ШАГ 2.2 ===== -->
+<!-- ===== ШАГ 3.2 ===== -->
 <div class="card hidden" id="step22">
-  <h3>Шаг 2. Инвентаризация договоров</h3>
+  <h3>Шаг 3. Инвентаризация договоров</h3>
   <p>Отметьте, какие договоры у вас есть.</p>
 
   <div class="substep">
-    <h4>2.2. Есть договоры, завершенные в 2025–2026 году?</h4>
+    <h4>3.2. Есть договоры, завершенные в 2025–2026 году?</h4>
     <button id="btn22Yes" onclick="answer22(true)">Да</button>
     <button id="btn22No" onclick="answer22(false)">Нет</button>
     <div id="subquestions22" class="hidden">
@@ -449,13 +437,13 @@
   </div>
 </div>
 
-<!-- ===== ШАГ 2.3 ===== -->
+<!-- ===== ШАГ 3.3 ===== -->
 <div class="card hidden" id="step23">
-  <h3>Шаг 2. Инвентаризация договоров</h3>
+  <h3>Шаг 3. Инвентаризация договоров</h3>
   <p>Отметьте, какие договоры у вас есть.</p>
 
   <div class="substep">
-    <h4>2.3. Договоры, не завершенные до 01.01.2027</h4>
+    <h4>3.3. Договоры, не завершенные до 01.01.2027</h4>
     <button id="btn23Yes" onclick="answer23(true)">Да</button>
     <button id="btn23No" onclick="answer23(false)">Нет</button>
     <div id="subquestions23" class="hidden">
@@ -586,9 +574,9 @@
   </div>
 </div>
 
-<!-- ШАГ 3 -->
+<!-- ШАГ 4. НЕВОЗМОЖНОСТЬ РЕТРОСПЕКТИВЫ -->
 <div class="card hidden" id="step3">
-  <h3>Шаг 3. Возможность надежно пересчитать данные за прошлые периоды</h3>
+  <h3>Шаг 4. Возможность надежно пересчитать данные за прошлые периоды</h3>
   <p>Отметьте, если для вашей организации это невозможно.</p>
 
   <div id="cannotRestoreBlock" class="check-list">
@@ -639,6 +627,7 @@
 
 <script>
 let hasSimplified = null;
+let transitionChoice = null;   // 'persp' | 'reliable' | null
 let a21 = null;
 let a22 = null;
 let a23 = null;
@@ -649,9 +638,6 @@ function setProgress(text){ document.getElementById('progress').textContent = te
 /* =========================================================
    СКРОЛЛ-ХЕЛПЕРЫ
    ========================================================= */
-
-// Плавно поднимает к верхней границе карточки (с отступом сверху),
-// чтобы заголовок шага был виден.
 function scrollToCardTop(cardId, offset) {
   const el = document.getElementById(cardId);
   if (!el) return;
@@ -662,25 +648,20 @@ function scrollToCardTop(cardId, offset) {
   window.scrollTo({ top: targetY, behavior: 'smooth' });
 }
 
-// Показывает шаг. Если needScrollTop === true — принудительно
-// прокручивает к началу карточки (для перехода «Далее» из шагов 2.2 и 2.3).
-// Если false — сохраняет текущую позицию скролла (мягкий режим).
 function showStep(id, needScrollTop) {
   const scrollY = window.pageYOffset || document.documentElement.scrollTop;
 
-  ['step1','step21','step22','step23','step3'].forEach(sid => {
+  ['step1','step2choice','step21','step22','step23','step3'].forEach(sid => {
     const el = document.getElementById(sid);
     if (el) el.classList.toggle('hidden', sid !== id);
   });
   document.getElementById('backBtn').style.display = (id === 'step1') ? 'none' : 'inline-flex';
 
   if (needScrollTop) {
-    // после переключения даём браузеру отрисовать карточку и скроллим к её верху
     requestAnimationFrame(() => {
       requestAnimationFrame(() => scrollToCardTop(id));
     });
   } else {
-    // восстанавливаем позицию, чтобы не было прыжка
     window.scrollTo(0, scrollY);
   }
 }
@@ -715,17 +696,8 @@ function answer1(val){
   document.getElementById('btnYes').classList.toggle('selected', val === true);
   document.getElementById('btnNo').classList.toggle('selected', val === false);
 
-  const resultBox = document.getElementById('step1_result');
-
-  if (val === true) {
-    resultBox.innerHTML = `
-      <div class="result-box">
-        Вы можете перейти на новые ФСБУ «Доходы» и «Расходы» без пересчета прошлых периодов (перспективно). Если у вас есть незакрытые договоры, можно использовать ретроспективный метод — он сделает отчетность максимально точной. Для этого ответьте на вопросы шага 2.
-      </div>
-    `;
-  } else {
-    resultBox.innerHTML = '';
-  }
+  // Плашка в шаге 1 больше не выводится
+  document.getElementById('step1_result').innerHTML = '';
 
   const nextBtn = document.getElementById('next1');
   nextBtn.style.display = 'block';
@@ -734,13 +706,56 @@ function answer1(val){
   document.getElementById('resetBtn').style.display = 'inline-flex';
 }
 
-function goTo21() {
-  setProgress('Шаг 2.1 из 3');
-  // переход из шага 1 — сохраняем позицию (не дёргаем наверх)
-  showStep('step21', false);
+/* ========== ШАГ 2. ВЫБОР СПОСОБА ПЕРЕХОДА ========== */
+function goToStep2Choice() {
+  // если права на упрощённый учёт нет — сразу к инвентаризации
+  if (hasSimplified === false) {
+    setProgress('Шаг 3.1 из 4');
+    showStep('step21', true);
+    return;
+  }
+  setProgress('Шаг 2 из 4');
+  showStep('step2choice', true);
 }
 
-/* ========== ШАГ 2.1 ========== */
+function answer2Choice(choice) {
+  transitionChoice = choice;
+  document.getElementById('btnPersp').classList.toggle('selected', choice === 'persp');
+  document.getElementById('btnReliable').classList.toggle('selected', choice === 'reliable');
+
+  const res = document.getElementById('step2choice_result');
+  const nextBtn = document.getElementById('next2choice');
+
+  if (choice === 'persp') {
+    res.innerHTML = `
+      <div class="result-box">
+        Перспективный переход выбран. Прошлые периоды не пересчитываются, входящие остатки на 01.01.2027 не корректируются. Сейчас сформируем итоговый результат.
+      </div>
+    `;
+    nextBtn.style.display = 'none';
+    nextBtn.classList.remove('active-btn');
+    // сразу финальный результат по «упрощённому перспективному» сценарию
+    finalScenario = 1;
+    renderFinalResultPersp();
+    setProgress('Результат');
+    openModal();
+  } else {
+    res.innerHTML = `
+      <div class="result-box alt">
+        Выбран путь с более достоверной отчетностью. Пройдите инвентаризацию договоров и определите, нужен ли ретроспективный пересчет.
+      </div>
+    `;
+    nextBtn.style.display = 'block';
+    nextBtn.classList.add('active-btn');
+  }
+}
+
+/* ========== ШАГ 3.1 ========== */
+function goTo21() {
+  setProgress('Шаг 3.1 из 4');
+  showStep('step21', true);
+}
+
 function answer21(val){
   a21 = val;
   document.getElementById('btn21Yes').classList.toggle('selected', val === true);
@@ -763,12 +778,11 @@ function answer21(val){
 }
 
 function goTo22() {
-  setProgress('Шаг 2.2 из 3');
-  // переход из 2.1 — сохраняем позицию
-  showStep('step22', false);
+  setProgress('Шаг 3.2 из 4');
+  showStep('step22', true);
 }
 
-/* ========== ШАГ 2.2 ========== */
+/* ========== ШАГ 3.2 ========== */
 function answer22(val){
   a22 = val;
   document.getElementById('btn22Yes').classList.toggle('selected', val === true);
@@ -873,12 +887,11 @@ function renderResult22(){
 });
 
 function goTo23() {
-  setProgress('Шаг 2.3 из 3');
-  // ВАЖНО: после чек-боксов поднимаем экран к началу шага 2.3
+  setProgress('Шаг 3.3 из 4');
   showStep('step23', true);
 }
 
-/* ========== ШАГ 2.3 ========== */
+/* ========== ШАГ 3.3 ========== */
 function answer23(val){
   a23 = val;
   document.getElementById('btn23Yes').classList.toggle('selected', val === true);
@@ -918,7 +931,7 @@ function updateStep23Buttons() {
     nextBtn.classList.remove('active-btn');
     finishBtn.style.display = 'block';
     finishBtn.classList.add('active-btn');
-    setProgress('Шаг 2 завершен');
+    setProgress('Шаг 3 завершен');
   }
 }
 
@@ -995,12 +1008,11 @@ function renderResult23(){
 });
 
 function goToStep3() {
-  setProgress('Шаг 3 из 3');
-  // ВАЖНО: после чек-боксов поднимаем экран к началу шага 3
+  setProgress('Шаг 4 из 4');
   showStep('step3', true);
 }
 
-/* ========== ШАГ 3 ========== */
+/* ========== ШАГ 4 ========== */
 document.getElementById('cannotRestoreExpenseData').addEventListener('change', renderStep3Result);
 
 function renderStep3Result() {
@@ -1021,16 +1033,24 @@ function renderStep3Result() {
 
 function goBack() {
   if (!document.getElementById('step3').classList.contains('hidden')) {
-    setProgress('Шаг 2.3 из 3');
+    setProgress('Шаг 3.3 из 4');
     showStep('step23', false);
   } else if (!document.getElementById('step23').classList.contains('hidden')) {
-    setProgress('Шаг 2.2 из 3');
+    setProgress('Шаг 3.2 из 4');
     showStep('step22', false);
   } else if (!document.getElementById('step22').classList.contains('hidden')) {
-    setProgress('Шаг 2.1 из 3');
+    setProgress('Шаг 3.1 из 4');
     showStep('step21', false);
   } else if (!document.getElementById('step21').classList.contains('hidden')) {
-    setProgress('Шаг 1 из 3');
+    if (transitionChoice === 'reliable') {
+      setProgress('Шаг 2 из 4');
+      showStep('step2choice', false);
+    } else {
+      setProgress('Шаг 1 из 4');
+      showStep('step1', false);
+    }
+  } else if (!document.getElementById('step2choice').classList.contains('hidden')) {
+    setProgress('Шаг 1 из 4');
     showStep('step1', false);
   }
 }
@@ -1049,44 +1069,34 @@ document.getElementById('resultModal').addEventListener('click', function(e) {
   if (e.target === this) closeModal();
 });
 
-/* ========== ФИНАЛЬНЫЕ РЕЗУЛЬТАТЫ ========== */
+/* =========================================================
+   РЕЗУЛЬТАТЫ
+   ========================================================= */
+
+/* Быстрый перспективный результат (когда выбрали «перспективный переход» сразу) */
+function renderFinalResultPersp() {
+  const html = `
+    <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
+    <div style="margin-bottom: 24px;">
+      <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4>
+      <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Последствия изменения учетной политики в связи с началом применения ФСБУ 9/2025 «Доходы» отражаются перспективно. Как субъект упрощенного бухучета вы вправе не пересчитывать прошлые периоды и не корректировать входящие остатки на 01.01.2027. Новые правила применяются к операциям, совершенным после 01.01.2027.</p>
+    </div>
+    <div>
+      <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4>
+      <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Последствия изменения учетной политики в связи с началом применения ФСБУ 10/2026 «Расходы» отражаются перспективно. Как субъект упрощенного бухучета вы вправе не пересчитывать прошлые периоды и не корректировать входящие остатки на 01.01.2027: начните учитывать расходы по правилам ФСБУ 10/2026 только по новым операциям с 1 января 2027 года. Проверьте перед началом года, нет ли у вас зависших остатков расходов будущих периодов.</p>
+    </div>
+  `;
+  document.getElementById('result_single_column').innerHTML = html;
+}
+
+/* Главная логика итоговых сценариев (для «надёжного» пути и для «нет права») */
 function answer2(){
   const { hasFeatures22, hasFeatures23, hasAnyFeatures } = checkFeaturesInStep2();
   const cannotRestoreExp = document.getElementById('cannotRestoreExpenseData').checked;
 
   let html = '';
 
-  if (hasSimplified === true) {
-    if (!hasAnyFeatures) {
-      finalScenario = 6;
-      html = `
-        <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
-        <div style="margin-bottom: 24px;">
-          <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4>
-          <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Как субъект упрощенного бухучета вы вправе не пересчитывать прошлые периоды и не корректировать входящие остатки на 01.01.2027. А поскольку в ваших договорах нет особенностей, учет доходов с 2027 года фактически не изменится — просто начните применять новый стандарт к новым операциям.</p>
-        </div>
-        <div>
-          <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4>
-          <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Как субъект упрощенного бухучета вы вправе не пересчитывать прошлые периоды и не корректировать входящие остатки на 01.01.2027: начните учитывать расходы по правилам ФСБУ 10/2026 только по новым операциям с 1 января 2027 года. Проверьте перед началом года, нет ли у вас зависших остатков расходов будущих периодов.</p>
-        </div>
-      `;
-    } else {
-      finalScenario = 1;
-      html = `
-        <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
-        <div style="margin-bottom: 24px;">
-          <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4>
-          <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте перспективный способ перехода. Как субъект упрощенного бухучета вы вправе не пересчитывать прошлые периоды и не корректировать входящие остатки на 01.01.2027, новые правила применяются только к операциям с 2027 года.</p>
-        </div>
-        <div>
-          <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 10/2026 «Расходы»</h4>
-          <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Используйте перспективный способ перехода. Как субъект упрощенного бухучета вы вправе не пересчитывать прошлые периоды и не корректировать входящие остатки на 01.01.2027: начните учитывать расходы по правилам ФСБУ 10/2026 только по новым операциям с 1 января 2027 года. Проверьте перед началом года, нет ли у вас зависших остатков расходов будущих периодов.</p>
-        </div>
-      `;
-    }
-  }
-
-  else if (hasSimplified === false && hasAnyFeatures) {
+  if (hasAnyFeatures) {
     html = `<h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>`;
     html += `<div style="margin-bottom: 24px;">
       <h4 style="color: var(--brand-red); margin-bottom: 8px;">ФСБУ 9/2025 «Доходы»</h4>
@@ -1133,9 +1143,7 @@ function answer2(){
         <p style="font-size: 14px; color: var(--text-main); margin-bottom: 0;">Сделайте количественную оценку разниц за прошлые периоды. Если оценка показала, что влияние на показатели отчетности несущественно, ретроспективный пересчет не нужен, и новые правила применяются к фактам хозяйственной жизни с 01.01.2027. Данный подход продиктован требованием рациональности (п. 6 ПБУ 1/2008).</p>
       </div>`;
     }
-  }
-
-  else {
+  } else {
     finalScenario = 2;
     html = `
       <h3 style="margin-bottom: 16px;">Рекомендации по переходу</h3>
@@ -1161,12 +1169,12 @@ function downloadPolicy() {
   let incomePolicy = '';
   let expensePolicy = '';
 
-  if (finalScenario === 6) {
-    incomePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 9/2025 «Доходы» отражаются перспективно. Организация, имеющая право на упрощенные способы ведения бухгалтерского учета, не производит пересчет сравнительных показателей за прошлые периоды и корректировку входящих остатков на 01.01.2027. Ввиду отсутствия в деятельности организации договоров, по которым новый стандарт изменяет порядок признания или оценку выручки, учет доходов с 01.01.2027 фактически не изменится; стандарт применяется к операциям, совершенным после 01.01.2027.<br><br><i>Основание: п. 46 ФСБУ 9/2025, п. 15.1, п. 6 ПБУ 1/2008</i>';
-    expensePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 10/2026 «Расходы» отражаются перспективно. Организация, имеющая право на упрощенные способы ведения бухгалтерского учета, не производит пересчет сравнительных показателей за прошлые периоды и корректировку входящих остатков на 01.01.2027. Правила ФСБУ 10/2026 применяются к фактам хозяйственной жизни, свершившимся после 01.01.2027.<br><br><i>Основание: п. 15.1, п. 6 ПБУ 1/2008</i>';
-  } else if (finalScenario === 1) {
+  if (finalScenario === 1) {
     incomePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 9/2025 «Доходы» отражаются перспективно.<br><br><i>Основание: п. 46 ФСБУ 9/2025, п. 2 приказа Минфина от 16.05.2025 № 56н, пункт 15.1 ПБУ 1/2008</i>';
     expensePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 10/2026 «Расходы» отражаются перспективно.<br><br><i>Основание: п. 15.1 ПБУ 1/2008</i>';
+  } else if (finalScenario === 6) {
+    incomePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 9/2025 «Доходы» отражаются перспективно. Организация, имеющая право на упрощенные способы ведения бухгалтерского учета, не производит пересчет сравнительных показателей за прошлые периоды и корректировку входящих остатков на 01.01.2027. Ввиду отсутствия в деятельности организации договоров, по которым новый стандарт изменяет порядок признания или оценку выручки, учет доходов с 01.01.2027 фактически не изменится; стандарт применяется к операциям, совершенным после 01.01.2027.<br><br><i>Основание: п. 46 ФСБУ 9/2025, п. 15.1, п. 6 ПБУ 1/2008</i>';
+    expensePolicy = 'Последствия изменения учетной политики в связи с началом применения ФСБУ 10/2026 «Расходы» отражаются перспективно. Организация, имеющая право на упрощенные способы ведения бухгалтерского учета, не производит пересчет сравнительных показателей за прошлые периоды и корректировку входящих остатков на 01.01.2027. Правила ФСБУ 10/2026 применяются к фактам хозяйственной жизни, свершившимся после 01.01.2027.<br><br><i>Основание: п. 15.1, п. 6 ПБУ 1/2008</i>';
   } else if (finalScenario === 3) {
     incomePolicy = 'Последствия изменения учетной политики, связанные с началом применения ФСБУ 9/2025 «Доходы», отражаются в бухгалтерской (финансовой) отчетности за 2027 год без пересчета сравнительных показателей за периоды, предшествующие отчетному. Последствия изменения учетной политики, связанные с началом применения ФСБУ 9/2025 «Доходы», отражаются на начало 2027 года посредством единовременной корректировки нераспределенной прибыли и соответствующих статей бухгалтерского баланса.<br><br><i>Основание: п. 45 ФСБУ 9/2025, п. 2 приказа Минфина от 16.05.2025 № 56н</i><br><br>Последствия изменения учетной политики отражаются только в отношении договоров с контрагентами, обязанности по которым не исполнены на начало 2027 года.<br><br><i>Основание: подп. «б» п. 45 ФСБУ 9/2025</i>';
     expensePolicy = 'Последствия изменения учетной политики, связанные с началом применения ФСБУ 10/2026 «Расходы», которые оказывают существенное влияние на показатели бухгалтерской (финансовой) отчетности организации за 2027 год, отражаются в бухгалтерской (финансовой) отчетности организации за 2027 год ретроспективно.<br><br>Если последствия изменения учетной политики, связанные с началом применения ФСБУ 10/2026 «Расходы», не оказывают существенного влияния на показатели бухгалтерской (финансовой) отчетности организации за 2027 год, в соответствии с требованием рациональности корректировка входящих остатков бухгалтерского учета на 01.01.2027 и пересчет сравнительных показателей за предшествующие отчетные периоды не производится. ФСБУ 10/2026 применяются в отношении фактов хозяйственной жизни, свершившихся после 01.01.2027.<br><br><i>Основание: п. 6, 14, 15 ПБУ 1/2008</i>';
@@ -1217,12 +1225,19 @@ function downloadPolicy() {
 
 function resetService() {
   hasSimplified = null;
+  transitionChoice = null;
   a21 = null; a22 = null; a23 = null;
   finalScenario = 0;
 
   document.getElementById('btnYes').classList.remove('selected');
   document.getElementById('btnNo').classList.remove('selected');
   document.getElementById('step1_result').innerHTML = '';
+
+  document.getElementById('btnPersp').classList.remove('selected');
+  document.getElementById('btnReliable').classList.remove('selected');
+  document.getElementById('step2choice_result').innerHTML = '';
+  document.getElementById('next2choice').style.display = 'none';
+  document.getElementById('next2choice').classList.remove('active-btn');
 
   document.getElementById('btn21Yes').classList.remove('selected');
   document.getElementById('btn21No').classList.remove('selected');
@@ -1262,7 +1277,7 @@ function resetService() {
   document.getElementById('result_single_column').innerHTML = '';
 
   showStep('step1', false);
-  setProgress('Шаг 1 из 3');
+  setProgress('Шаг 1 из 4');
   closeModal();
 }
 </script>
