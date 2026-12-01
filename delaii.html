@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=700">
+<title>Интерактивная памятка дел</title>
+<style>
+  * { box-sizing: border-box; }
+  
+  body {
+    margin: 0;
+    padding: 40px 10px;
+    background: #f4f5f7;
+    font-family: "Proxima Nova", Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+
+  .memo-wrapper {
+    width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Шапка с вкладками */
+  .memo-nav {
+    display: flex;
+    gap: 10px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1.5px solid #eaeaea;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 12px 10px;
+    border: 2px solid transparent;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-btn:hover {
+    background: #fff0f0;
+    color: #E21F27;
+  }
+
+  .nav-btn.is-active {
+    background: #E21F27;
+    color: #fff;
+    border-color: #E21F27;
+    box-shadow: 0 4px 12px rgba(226, 31, 39, 0.3);
+  }
+
+  /* Списки (Контент) */
+  .card {
+    background: #ffffff;
+    border: 1.5px solid #E21F27;
+    border-radius: 14px;
+    padding: 24px 28px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .card.is-visible {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .card__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #E21F27;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card__title svg {
+    width: 20px;
+    height: 20px;
+    stroke: #E21F27;
+  }
+
+  .card__year {
+    font-size: 13px;
+    font-weight: 700;
+    color: #E21F27;
+    border: 1.5px solid #E21F27;
+    border-radius: 20px;
+    padding: 4px 12px;
+    background: #fff;
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .list-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: #FCE8E9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #E21F27;
+    margin-top: 1px;
+  }
+
+  .text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #222;
+  }
+
+  /* Адаптивность */
+  @media (max-width: 720px) {
+    .memo-wrapper {
+      width: 100%;
+      padding: 0 10px;
+    }
+    .memo-nav {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="memo-wrapper">
+  
+  <!-- Шапка с навигацией -->
+  <div class="memo-nav">
+    <button class="nav-btn is-active" data-target="dec">Декабрь 2026</button>
+    <button class="nav-btn" data-target="jan">Январь 2027</button>
+    <button class="nav-btn" data-target="y27">2027</button>
+  </div>
+
+  <!-- Контент: Декабрь -->
+  <div class="card is-visible" id="card-dec">
+    <div class="card__header">
+      <div class="card__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        В декабре
+      </div>
+      <div class="card__year">2026</div>
+    </div>
+    <ul class="list">
+      <li class="list-item"><span class="num">1</span><span class="text">Выбрать выгодный налоговый режим на 2027 год</span></li>
+      <li class="list-item"><span class="num">2</span><span class="text">Перейти на новый порядок уплаты взносов на травматизм</span></li>
+      <li class="list-item"><span class="num">3</span><span class="text">Утвердить учетную политику на 2027 год</span></li>
+      <li class="list-item"><span class="num">4</span><span class="text">Согласовать с контрагентами условия по НДС для избежания разрывов</span></li>
+      <li class="list-item"><span class="num">5</span><span class="text">Утвердить график отпусков на 2027 год</span></li>
+    </ul>
+  </div>
+
+  <!-- Контент: Январь -->
+  <div class="card" id="card-jan">
+    <div class="card__header">
+      <div class="card__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        В январе
+      </div>
+      <div class="card__year">2027</div>
+    </div>
+    <ul class="list">
+      <li class="list-item"><span class="num">1</span><span class="text">Донастроить 1С в связи с изменениями 2027 года</span></li>
+      <li class="list-item"><span class="num">2</span><span class="text">Составить пояснения к бухгалтерской отчетности</span></li>
+      <li class="list-item"><span class="num">3</span><span class="text">Разобрать счет 97, чтобы расходы не задвоились из-за нового ФСБУ</span></li>
+      <li class="list-item"><span class="num">4</span><span class="text">Пересчитать доходы и расходы по новым ФСБУ и сделать проводки в учете</span></li>
+      <li class="list-item"><span class="num">5</span><span class="text">Проверить баланс на налоговые риски по методике ФНС</span></li>
+    </ul>
+  </div>
+
+  <!-- Контент: 2027 -->
+  <div class="card" id="card-y27">
+    <div class="card__header">
+      <div class="card__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        В 2027 году
+      </div>
+      <div class="card__year">2027</div>
+    </div>
+    <ul class="list">
+      <li class="list-item"><span class="num">1</span><span class="text">Заполнить уведомление, перечислить деньги и сверить сальдо ЕНС</span></li>
+      <li class="list-item"><span class="num">2</span><span class="text">Перейти на новые правила перевозок</span></li>
+      <li class="list-item"><span class="num">3</span><span class="text">Проанализировать требования ИФНС и составить пояснения с нейропомощником</span></li>
+      <li class="list-item"><span class="num">4</span><span class="text">Составить отчетность по новым формам</span></li>
+      <li class="list-item"><span class="num">5</span><span class="text">Проверить договор на риски по методике ФНС</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  const navButtons = document.querySelectorAll('.nav-btn');
+  const cards = document.querySelectorAll('.card');
+
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      navButtons.forEach(b => b.classList.remove('is-active'));
+      cards.forEach(c => c.classList.remove('is-visible'));
+      btn.classList.add('is-active');
+      const targetId = 'card-' + btn.dataset.target;
+      document.getElementById(targetId).classList.add('is-visible');
+    });
+  });
+</script>
+</body>
+</html>
