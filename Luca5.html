@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лука-ИИ — 01-rezhim</title>
+<style>
+/* === СЮДА СКОПИРУЙТЕ ВСЕ CSS-ПРАВИЛА ИЗ ИСХОДНОГО ФАЙЛА (блок <style>) === */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Proxima Nova",Arial,Helvetica,sans-serif;color:#222;background:transparent;-webkit-font-smoothing:antialiased;padding:0}
+.luka{background:#F8F5F1;border-radius:16px;padding:24px;max-width:800px;margin:0 auto}
+.luka__head{display:flex;align-items:flex-end;gap:16px}
+.luka__bubble{position:relative;flex:1;background:#fff;border:1px solid #EDE5DC;border-radius:16px;padding:18px 22px 20px}
+.luka__bubble:after{content:"";position:absolute;right:-9px;bottom:28px;width:16px;height:16px;background:#fff;border-right:1px solid #EDE5DC;border-top:1px solid #EDE5DC;transform:rotate(45deg)}
+.luka__who{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.3;color:#8A8178;margin:0 0 8px}
+.luka__who b{color:#E21F27;font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:12px}
+.luka__title{margin:0 0 8px;font-size:22px;line-height:1.25;font-weight:700;color:#6E1517}
+.luka__text{margin:0;font-size:16px;line-height:1.5}
+.luka__ava{flex:0 0 112px;width:112px;height:112px;border-radius:50%;background:#FCE8E9 url("https://raw.githubusercontent.com/Natalia-1980/action360/main/luka.jpg") center 10%/cover no-repeat;border:3px solid #fff;box-shadow:0 4px 14px rgba(110,21,23,.12)}
+.luka__label{margin:22px 0 10px;font-size:14px;color:#6B635B}
+.luka__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.luka__prompt{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid #EDE5DC;border-radius:12px;padding:14px 14px 14px 18px;box-shadow:0 2px 0 rgba(226,31,39,.06);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.luka__prompt:hover{border-color:#F3B8BA;box-shadow:0 4px 14px rgba(226,31,39,.10)}
+.luka__q{flex:1;font-size:15px;line-height:1.45}
+.luka__copy{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:0;background:#FCE8E9;color:#C8161D;border-radius:8px;padding:7px 10px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.luka__copy svg{width:14px;height:14px}
+.luka__prompt.is-copied .luka__copy{background:#E8F5EC;color:#1E7B3A}
+.luka__foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.luka__btn{display:inline-flex;align-items:center;gap:10px;background:#E21F27;color:#fff;text-decoration:none;border-radius:10px;padding:13px 22px;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(226,31,39,.25);transition:background .15s}
+.luka__btn:hover{background:#C8161D}
+.luka__btn svg{width:18px;height:18px}
+.luka__hint{flex:1;min-width:220px;margin:0;font-size:13px;line-height:1.45;color:#8A8178}
+@media (max-width:560px){.luka{padding:16px}.luka__ava{display:none}.luka__bubble:after{display:none}.luka__title{font-size:19px}.luka__prompt{flex-direction:column}.luka__copy{align-self:flex-end}}
+</style>
+</head>
+<body>
+
+<!-- === СЮДА ВСТАВЬТЕ ОДИН БЛОК .luka === -->
+<div class="luka" data-task="05-grafik-otpuskov">
+  <div class="luka__head">
+    <div class="luka__bubble">
+      <p class="luka__who"><b>Лука-ИИ</b> нейропомощник Системы Главбух</p>
+      <h3 class="luka__title">Соберу график отпусков без нарушений</h3>
+      <p class="luka__text">Подготовлю график по списку сотрудников и проверю его по Трудовому кодексу: сроки, льготников, неиспользованные дни. Составлю приказ об утверждении. Так документ можно будет подписать до 17 декабря.</p>
+    </div>
+    <div class="luka__ava" role="img" aria-label="Лука-ИИ"></div>
+  </div>
+  <p class="luka__label">Например, мне можно написать так:</p>
+  <ul class="luka__list">
+    <li class="luka__prompt" title="Нажмите, чтобы скопировать запрос"><span class="luka__q">Составь график отпусков на 2027 год по приложенному списку сотрудников. Учти пожелания работников и тех, кому положен отпуск в удобное время.</span><button class="luka__copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Скопировать</span></button></li>
+    <li class="luka__prompt" title="Нажмите, чтобы скопировать запрос"><span class="luka__q">Проверь приложенный график отпусков на 2027 год. Есть ли нарушения по срокам и льготным категориям?</span><button class="luka__copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Скопировать</span></button></li>
+    <li class="luka__prompt" title="Нажмите, чтобы скопировать запрос"><span class="luka__q">У трех сотрудников накопилось больше 28 неиспользованных дней отпуска. Как запланировать их отпуска в 2027 году и можно ли заменить часть деньгами?</span><button class="luka__copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Скопировать</span></button></li>
+  </ul>
+  <div class="luka__foot">
+    <a class="luka__btn" href="https://actionprof-ai.ru/buh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Спросить у Луки-ИИ</a>
+    <p class="luka__hint">Скопируйте запрос и вставьте его в чат. Добавьте свои цифры или приложите документ – ответ будет точнее.</p>
+  </div>
+</div>
+<!-- === КОНЕЦ БЛОКА === -->
+
+<script>
+(function(){
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text)}
+    return new Promise(function(res){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);res()});
+  }
+  document.querySelectorAll('.luka__prompt').forEach(function(p){
+    p.addEventListener('click',function(){
+      var q=p.querySelector('.luka__q').textContent, b=p.querySelector('.luka__copy span');
+      copy(q).then(function(){
+        document.querySelectorAll('.luka__prompt.is-copied').forEach(function(o){o.classList.remove('is-copied');o.querySelector('.luka__copy span').textContent='Скопировать'});
+        p.classList.add('is-copied'); b.textContent='Скопировано';
+        setTimeout(function(){p.classList.remove('is-copied');b.textContent='Скопировать'},2500);
+      });
+    });
+  });
+  function h(){try{parent.postMessage({type:'luka-widget-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}
+  window.addEventListener('load',h); window.addEventListener('resize',h);
+})();
+</script>
+</body>
+</html>
