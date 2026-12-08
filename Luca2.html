@@ -58,37 +58,55 @@ body{font-family:"Proxima Nova",Arial,Helvetica,sans-serif;color:#222;background
 
 <script>
 (function(){
-  // 1. Универсальная функция копирования (современный API + резервный метод)
   function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    } else {
-      return new Promise(function(resolve, reject) {
-        var textArea = document.createElement("textarea");
-        textArea.value = text;
-        textArea.style.position = "fixed";
-        textArea.style.top = "-9999px";
-        textArea.style.left = "-9999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        try {
-          var successful = document.execCommand('copy');
-          document.body.removeChild(textArea);
-          if (successful) resolve();
-          else reject('execCommand failed');
-        } catch (err) {
-          document.body.removeChild(textArea);
-          reject(err);
-        }
+    // Метод 1: Современный Clipboard API
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function() {
+        return fallbackCopy(text);
       });
     }
+    // Метод 2: Резервный через textarea
+    return fallbackCopy(text);
   }
 
-  // 2. Обработчик кликов по блокам запросов
+  function fallbackCopy(text) {
+    return new Promise(function(resolve, reject) {
+      var textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.top = "0";
+      textArea.style.left = "0";
+      textArea.style.width = "2em";
+      textArea.style.height = "2em";
+      textArea.style.padding = "0";
+      textArea.style.border = "none";
+      textArea.style.outline = "none";
+      textArea.style.boxShadow = "none";
+      textArea.style.background = "transparent";
+      textArea.style.opacity = "0";
+      
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      textArea.setSelectionRange(0, 99999);
+
+      try {
+        var successful = document.execCommand('copy');
+        document.body.removeChild(textArea);
+        if (successful) {
+          resolve();
+        } else {
+          reject('execCommand returned false');
+        }
+      } catch (err) {
+        document.body.removeChild(textArea);
+        reject(err);
+      }
+    });
+  }
+
   document.querySelectorAll('.luka__prompt').forEach(function(prompt) {
     prompt.addEventListener('click', function(e) {
-      // Предотвращаем двойное срабатывание при клике на саму кнопку
       if (e.target.closest('.luka__copy')) {
         e.stopPropagation();
       }
@@ -98,45 +116,40 @@ body{font-family:"Proxima Nova",Arial,Helvetica,sans-serif;color:#222;background
       var originalText = copyBtnSpan.textContent;
 
       copyText(textToCopy).then(function() {
-        // Сбрасываем состояние "Скопировано" у всех остальных блоков
         document.querySelectorAll('.luka__prompt.is-copied').forEach(function(other) {
           other.classList.remove('is-copied');
           other.querySelector('.luka__copy span').textContent = 'Скопировать';
         });
-
-        // Показываем успешное копирование
         prompt.classList.add('is-copied');
         copyBtnSpan.textContent = 'Скопировано';
-
-        // Возвращаем исходный текст через 2.5 секунды
         setTimeout(function() {
           prompt.classList.remove('is-copied');
           copyBtnSpan.textContent = originalText;
         }, 2500);
       }).catch(function(err) {
-        console.error('Ошибка копирования: ', err);
-        copyBtnSpan.textContent = 'Ошибка';
+        console.warn('Не удалось скопировать: ', err);
+        // Фолбэк: выделяем текст, чтобы пользователь нажал Ctrl+C
+        copyBtnSpan.textContent = 'Нажмите Ctrl+C';
+        var range = document.createRange();
+        range.selectNodeContents(prompt.querySelector('.luka__q'));
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
         setTimeout(function() {
           copyBtnSpan.textContent = originalText;
-        }, 2000);
+          sel.removeAllRanges();
+        }, 4000);
       });
     });
   });
 
-  // 3. Авто-высота для iframe (сообщаем родительскому окну высоту контента)
   function sendHeight() {
     try {
-      parent.postMessage({
-        type: 'luka-widget-height',
-        height: document.documentElement.scrollHeight
-      }, '*');
+      parent.postMessage({ type: 'luka-widget-height', height: document.documentElement.scrollHeight }, '*');
     } catch(e) {}
   }
-
   window.addEventListener('load', sendHeight);
   window.addEventListener('resize', sendHeight);
-
-  // Отправляем высоту при изменении DOM (например, когда меняется текст кнопки)
   var observer = new MutationObserver(sendHeight);
   observer.observe(document.body, { childList: true, subtree: true, attributes: true });
 })();
