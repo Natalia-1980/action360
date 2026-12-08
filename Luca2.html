@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лука-ИИ — 01-rezhim</title>
 <style>
-/* === СЮДА СКОПИРУЙТЕ ВСЕ CSS-ПРАВИЛА ИЗ ИСХОДНОГО ФАЙЛА (блок <style>) === */
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:"Proxima Nova",Arial,Helvetica,sans-serif;color:#222;background:transparent;-webkit-font-smoothing:antialiased;padding:0}
@@ -36,7 +35,6 @@ body{font-family:"Proxima Nova",Arial,Helvetica,sans-serif;color:#222;background
 </head>
 <body>
 
-<!-- === СЮДА ВСТАВЬТЕ ОДИН БЛОК .luka === -->
 <div class="luka" data-task="02-travmatizm">
   <div class="luka__head">
     <div class="luka__bubble">
@@ -57,26 +55,90 @@ body{font-family:"Proxima Nova",Arial,Helvetica,sans-serif;color:#222;background
     <p class="luka__hint">Скопируйте запрос и вставьте его в чат. Добавьте свои цифры или приложите документ – ответ будет точнее.</p>
   </div>
 </div>
-<!-- === КОНЕЦ БЛОКА === -->
 
 <script>
 (function(){
-  function copy(text){
-    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text)}
-    return new Promise(function(res){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);res()});
+  // 1. Универсальная функция копирования (современный API + резервный метод)
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    } else {
+      return new Promise(function(resolve, reject) {
+        var textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.top = "-9999px";
+        textArea.style.left = "-9999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          var successful = document.execCommand('copy');
+          document.body.removeChild(textArea);
+          if (successful) resolve();
+          else reject('execCommand failed');
+        } catch (err) {
+          document.body.removeChild(textArea);
+          reject(err);
+        }
+      });
+    }
   }
-  document.querySelectorAll('.luka__prompt').forEach(function(p){
-    p.addEventListener('click',function(){
-      var q=p.querySelector('.luka__q').textContent, b=p.querySelector('.luka__copy span');
-      copy(q).then(function(){
-        document.querySelectorAll('.luka__prompt.is-copied').forEach(function(o){o.classList.remove('is-copied');o.querySelector('.luka__copy span').textContent='Скопировать'});
-        p.classList.add('is-copied'); b.textContent='Скопировано';
-        setTimeout(function(){p.classList.remove('is-copied');b.textContent='Скопировать'},2500);
+
+  // 2. Обработчик кликов по блокам запросов
+  document.querySelectorAll('.luka__prompt').forEach(function(prompt) {
+    prompt.addEventListener('click', function(e) {
+      // Предотвращаем двойное срабатывание при клике на саму кнопку
+      if (e.target.closest('.luka__copy')) {
+        e.stopPropagation();
+      }
+
+      var textToCopy = this.querySelector('.luka__q').textContent;
+      var copyBtnSpan = this.querySelector('.luka__copy span');
+      var originalText = copyBtnSpan.textContent;
+
+      copyText(textToCopy).then(function() {
+        // Сбрасываем состояние "Скопировано" у всех остальных блоков
+        document.querySelectorAll('.luka__prompt.is-copied').forEach(function(other) {
+          other.classList.remove('is-copied');
+          other.querySelector('.luka__copy span').textContent = 'Скопировать';
+        });
+
+        // Показываем успешное копирование
+        prompt.classList.add('is-copied');
+        copyBtnSpan.textContent = 'Скопировано';
+
+        // Возвращаем исходный текст через 2.5 секунды
+        setTimeout(function() {
+          prompt.classList.remove('is-copied');
+          copyBtnSpan.textContent = originalText;
+        }, 2500);
+      }).catch(function(err) {
+        console.error('Ошибка копирования: ', err);
+        copyBtnSpan.textContent = 'Ошибка';
+        setTimeout(function() {
+          copyBtnSpan.textContent = originalText;
+        }, 2000);
       });
     });
   });
-  function h(){try{parent.postMessage({type:'luka-widget-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}
-  window.addEventListener('load',h); window.addEventListener('resize',h);
+
+  // 3. Авто-высота для iframe (сообщаем родительскому окну высоту контента)
+  function sendHeight() {
+    try {
+      parent.postMessage({
+        type: 'luka-widget-height',
+        height: document.documentElement.scrollHeight
+      }, '*');
+    } catch(e) {}
+  }
+
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+
+  // Отправляем высоту при изменении DOM (например, когда меняется текст кнопки)
+  var observer = new MutationObserver(sendHeight);
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true });
 })();
 </script>
 </body>
